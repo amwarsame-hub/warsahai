@@ -3,7 +3,6 @@ import SectionHeading from "@/components/sections/shared/section-heading";
 import LevelBadge from "@/components/ui/level-badge";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { sessionTopics } from "@/data/academy-interactive";
-import { appConfig, mailto } from "@/utils/app-config";
 import { useMemo } from "react";
 
 /** The next `count` Saturdays, starting with today if today is one. */
@@ -17,12 +16,6 @@ const upcomingSaturdays = (count: number) => {
     return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
   });
 };
-
-const signUpLink = (date: string, topic: string) =>
-  mailto(
-    `${appConfig.name} — Sign Up: ${topic}`,
-    `Hi,\n\nI would like to join the workshop taking place on ${date}.\n\nTopic: ${topic}\n\nPlease confirm my registration.\n\nThank you.`,
-  );
 
 const Sessions = () => {
   const sessions = useMemo(() => {
@@ -39,6 +32,10 @@ const Sessions = () => {
           description="All classes are held every Saturday. Spots are limited to maintain quality discussion."
         />
 
+        <p className="rounded-lg border border-primary/30 bg-brand-sky/40 px-5 py-4 text-center font-medium text-primary">
+          All upcoming sessions are fully booked. New dates are coming soon, so check back shortly.
+        </p>
+
         <AnimateOnView once y={40} className="overflow-hidden rounded-lg bg-card">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left">
@@ -49,7 +46,7 @@ const Sessions = () => {
                   <th className="px-5 py-4 font-medium">Topic</th>
                   <th className="px-5 py-4 font-medium">Level</th>
                   <th className="px-5 py-4 font-medium">
-                    <span className="sr-only">Sign up</span>
+                    <span className="sr-only">Availability</span>
                   </th>
                 </tr>
               </thead>
@@ -63,12 +60,9 @@ const Sessions = () => {
                       <LevelBadge level={session.level} />
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <a
-                        href={signUpLink(session.date, session.topic)}
-                        className="inline-flex h-9 items-center rounded-full border border-border px-4 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-brand-sky/40 whitespace-nowrap"
-                      >
-                        Sign up
-                      </a>
+                      <span className="inline-flex h-9 items-center rounded-full border border-border bg-secondary px-4 text-sm font-medium text-muted-foreground whitespace-nowrap">
+                        Fully booked · back soon
+                      </span>
                     </td>
                   </tr>
                 ))}

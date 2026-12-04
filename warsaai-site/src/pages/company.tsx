@@ -6,6 +6,7 @@ import HeroImage from "@/components/sections/company/hero-image";
 import Investors from "@/components/sections/company/investors";
 import Mission from "@/components/sections/company/mission";
 import TeamOverview from "@/components/sections/company/team-overview";
+import TeamProfiles from "@/components/sections/company/team-profiles";
 import Vision from "@/components/sections/company/vision";
 import SEO from "@/components/seo";
 import { appConfig } from "@/utils/app-config";
@@ -53,6 +54,9 @@ const CompanyPage = () => {
                 </Suspense>
                 <Suspense fallback={null}>
                     <CEOProfile />
+                </Suspense>
+                <Suspense fallback={null}>
+                    <TeamProfiles />
                 </Suspense>
                 <Suspense fallback={null}>
                     <GlobalLocations />
