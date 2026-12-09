@@ -1,5 +1,6 @@
 import Layout from "@/components/layout";
 import PageHero from "@/components/sections/shared/page-hero";
+import AutomationPipeline from "@/components/sections/workflows/automation-pipeline";
 import DashboardPreview from "@/components/sections/workflows/dashboard-preview";
 import WorkflowHub from "@/components/sections/workflows/hub";
 import Platforms from "@/components/sections/workflows/platforms";
@@ -33,10 +34,11 @@ const Workflows = () => {
           </AnimateOnView>
           <AnimateOnView delay={0.5}>
             <Button variant="outline" asChild className="border-white/25 text-white hover:bg-white/10">
-              <Link to="/workflows#hub">Explore Departments</Link>
+              <Link to="/workflows#pipeline">See the Pipeline</Link>
             </Button>
           </AnimateOnView>
         </PageHero>
+        <AutomationPipeline />
         <WorkflowHub />
         <Platforms />
         <DashboardPreview />

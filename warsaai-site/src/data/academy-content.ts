@@ -1259,3 +1259,64 @@ export const peaceOfMind: TitledText[] = [
     "text": "Systems flag complex cases for human review, ensuring 100% accuracy on decisions that matter. AI handles volume; humans handle judgement."
   }
 ];
+
+/** The stages a request moves through once it reaches the automation API. */
+export const automationPipelineStages: { title: string; text: string }[] = [
+  {
+    "title": "Your Website",
+    "text": "Enquiry forms, bookings, and support requests — the moment someone takes action."
+  },
+  {
+    "title": "Automation API",
+    "text": "One gateway that validates the request and routes it to the right system."
+  },
+  {
+    "title": "CRM · AI · Payments",
+    "text": "HubSpot logs the contact, Claude drafts or triages, Stripe confirms the charge."
+  },
+  {
+    "title": "Email Service",
+    "text": "A transactional send — acknowledgement, welcome, or confirmation — goes out automatically."
+  },
+  {
+    "title": "Customer Portal",
+    "text": "The customer sees their status update without needing to ask anyone."
+  },
+  {
+    "title": "WarsaAi Business Hub",
+    "text": "Every step is logged in one place your team can audit and act on."
+  }
+];
+
+export const automationPipelineFlows: { num: string; title: string; meta: string; text: string }[] = [
+  {
+    "num": "01",
+    "title": "Website Enquiry",
+    "meta": "Form → CRM → Email",
+    "text": "A visitor submits the contact form. The automation API creates the HubSpot contact and deal and sends an acknowledgement email — no one has to notice the form came in."
+  },
+  {
+    "num": "02",
+    "title": "Customer Onboarding",
+    "meta": "Signed → CRM → Welcome",
+    "text": "The moment a deal closes, the new customer is created in HubSpot and receives a welcome email with their next steps, same day, every time."
+  },
+  {
+    "num": "03",
+    "title": "Discovery Follow-Up",
+    "meta": "Call Notes → AI → Email",
+    "text": "Paste the discovery call notes in and Claude drafts the follow-up email — a team member reviews, edits, and sends. No call ever goes cold waiting for someone to find the time."
+  },
+  {
+    "num": "04",
+    "title": "Payment Confirmation",
+    "meta": "Stripe → CRM → Email",
+    "text": "A Stripe subscription or payment event updates the customer record in the CRM and triggers a confirmation email automatically — billing and CRM never drift apart."
+  },
+  {
+    "num": "05",
+    "title": "Support Triage",
+    "meta": "Request → AI → Ticket",
+    "text": "Incoming support requests are triaged by AI for category and urgency, logged as a HubSpot ticket, and the right people are notified — before a human reads the first word."
+  }
+];
