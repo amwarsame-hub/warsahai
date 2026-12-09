@@ -102,7 +102,7 @@ const Investors = () => {
                     >
                         <Button asChild>
                             <Link to="/contact">
-                                Book an Efficiency Audit
+                                Book an AI Audit
                                 <ArrowRight className="w-5 h-5" />
                             </Link>
                         </Button>

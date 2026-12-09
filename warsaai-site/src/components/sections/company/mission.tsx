@@ -52,7 +52,7 @@ const Mission = () => {
 
                                     <Button asChild className="bg-primary text-white hover:bg-primary/90 w-fit">
                                         <Link to="/contact">
-                                            Book an Efficiency Audit
+                                            Book an AI Audit
                                             <ArrowRight className="w-5 h-5" />
                                         </Link>
                                     </Button>

@@ -30,6 +30,7 @@ import Pricing from "./pages/pricing";
 import Prompts from "./pages/prompts";
 import Training from "./pages/training";
 import Workflows from "./pages/workflows";
+import Solutions from "./pages/solutions";
 import EnterprisePlan from "./pages/pricing/enterprise";
 import ProPlan from "./pages/pricing/pro";
 import StarterPlan from "./pages/pricing/starter";
@@ -49,6 +50,7 @@ const App = () => (
           <AuthProvider>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/solutions" element={<Solutions />} />
               <Route path="/company" element={<Company />} />
               <Route path="/features" element={<Features />} />
               <Route path="/academy" element={<Academy />} />

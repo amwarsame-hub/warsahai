@@ -19,13 +19,13 @@ const DownloadHero = () => {
                         <Button asChild>
                             <Link to="/contact">
                                 <img src="/images/common/revio-signup.svg" alt="Apple" loading="lazy"/>
-                                Book an Efficiency Audit
+                                Book an AI Audit
                             </Link>
                         </Button>
                         <Button asChild variant="outline" className="text-white">
                             <Link to="/contact">
                                 <img src="/images/common/revio-download.svg" alt="Apple" loading="lazy"/>
-                                Book an Efficiency Audit
+                                Book an AI Audit
                             </Link>
                         </Button>
                     </div>

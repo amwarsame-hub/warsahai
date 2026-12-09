@@ -93,7 +93,7 @@ const BlogDetailsContent = ({ post }: BlogDetailsContentProps) => {
             </div>
             <Button asChild className="shrink-0 bg-white text-brand-ink hover:bg-white/90">
               <Link to="/contact">
-                Book an Efficiency Audit
+                Book an AI Audit
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </Button>

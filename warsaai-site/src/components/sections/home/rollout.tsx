@@ -29,7 +29,7 @@ const steps: { title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          <strong className="font-semibold text-foreground">Book an Efficiency Audit.</strong> We map your manual
+          <strong className="font-semibold text-foreground">Book an AI Audit.</strong> We map your manual
           workflows, estimate return on investment, list the systems to connect and agree your governance requirements,
           then set a practical automation roadmap before anything is built.
         </p>
@@ -148,7 +148,7 @@ const Rollout = () => {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <Button asChild className={focusRing}>
             <Link to="/contact">
-              Book an Efficiency Audit
+              Book an AI Audit
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>
           </Button>

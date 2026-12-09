@@ -109,7 +109,7 @@ const PricingPlans = () => {
                     asChild
                   >
                     <Link to={plan.buttonLink}>
-                      Book an Efficiency Audit <ArrowRight className="w-4 h-4" />
+                      Book an AI Audit <ArrowRight className="w-4 h-4" />
                     </Link>
                   </Button>
                 </CardContent>

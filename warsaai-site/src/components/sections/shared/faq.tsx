@@ -154,7 +154,7 @@ const FAQ = () => {
               <h2 className="h2 md:mb-6 mb-3">Frequently asked questions</h2>
               <Button asChild>
                 <Link to="/contact">
-                  Book an Efficiency Audit <ArrowRight className="w-4 h-4" />
+                  Book an AI Audit <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
             </AnimateOnView>

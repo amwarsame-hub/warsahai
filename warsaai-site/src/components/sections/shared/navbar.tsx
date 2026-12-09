@@ -18,9 +18,10 @@ import Container from "../../container";
 
 // `desktop: false` keeps a link out of the top bar (it still shows in the mobile menu and footer).
 const pages = [
+  { name: "Solutions", href: "/solutions", desktop: true },
   { name: "Services", href: "/features", desktop: true },
   { name: "Academy", href: "/academy", desktop: true },
-  { name: "Prompts", href: "/prompts", desktop: true },
+  { name: "Prompts", href: "/prompts", desktop: false },
   { name: "Workflows", href: "/workflows", desktop: true },
   { name: "Training", href: "/training", desktop: true },
   { name: "Pricing", href: "/pricing", desktop: true },
@@ -182,7 +183,7 @@ const Navbar = () => {
                     ))}
                     {!user && (
                       <Button asChild variant="gray" size="default" className="mt-4 w-full">
-                        <Link to="/contact" onClick={closeSheet}>Book an Efficiency Audit</Link>
+                        <Link to="/contact" onClick={closeSheet}>Book an AI Audit</Link>
                       </Button>
                     )}
                   </div>
@@ -259,7 +260,7 @@ const Navbar = () => {
             </DropdownMenu>
           ) : (
             <Button asChild variant="gray" size="default">
-              <Link to="/contact" className="whitespace-nowrap">Book an Efficiency Audit</Link>
+              <Link to="/contact" className="whitespace-nowrap">Book an AI Audit</Link>
             </Button>
           )}
         </div>

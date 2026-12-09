@@ -13,7 +13,7 @@ export const appConfig = {
     },
     /** Calls to action. One primary action site-wide; the quick brief is the only secondary. */
     cta: {
-        primary: "Book an Efficiency Audit",
+        primary: "Book an AI Audit",
         secondary: "Send a quick brief",
         briefHref: "/#start-building",
         /** Shown under the primary button in the hero and the closing banner. */

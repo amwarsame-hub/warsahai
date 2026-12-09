@@ -6,23 +6,24 @@ import { appConfig } from "@/utils/app-config";
 import { lazy, Suspense, useRef } from "react";
 
 // Lazy load below-the-fold components for code splitting
+// Pillars, founder profile (still on /company), core features, mobile app, business tabs,
+// security, next steps and how-we-build were removed from home on 2026-12-09: they repeated
+// the outcome-led sections above. Their component files are kept for reuse.
 const Blog = lazy(() => import("@/components/sections/home/blog"));
-const BusinessAccount = lazy(() => import("@/components/sections/home/business-account"));
-const CEOProfile = lazy(() => import("@/components/sections/company/ceo-profile"));
-const CoreFeatures = lazy(() => import("@/components/sections/home/core-features"));
 const Explore = lazy(() => import("@/components/sections/home/explore"));
 const Integrations = lazy(() => import("@/components/sections/home/integrations"));
-const MobileApp = lazy(() => import("@/components/sections/home/mobile-app"));
-const Pillars = lazy(() => import("@/components/sections/home/pillars"));
-const SecurityCompliance = lazy(() => import("@/components/sections/home/security-compliance"));
 const StartBuilding = lazy(() => import("@/components/sections/home/start-building"));
-const HowWeBuild = lazy(() => import("@/components/sections/home/how-we-build"));
-const Rollout = lazy(() => import("@/components/sections/home/rollout"));
+const Problems = lazy(() => import("@/components/sections/solutions/problems"));
+const Outcomes = lazy(() => import("@/components/sections/solutions/outcomes"));
+const ExampleAutomations = lazy(() => import("@/components/sections/solutions/example-automations"));
+const WhyWarsaAi = lazy(() => import("@/components/sections/solutions/why-warsaai"));
+const Framework = lazy(() => import("@/components/sections/solutions/framework"));
+const OpportunityScorecard = lazy(() => import("@/components/sections/solutions/opportunity-scorecard"));
 
 const Home = () => {
   const heroRef = useRef<HTMLElement>(null);
-  const metaTitle = "WarsaAi | Intelligent Ecosystems for 24/7 Operational Continuity";
-  const metaDescription = "WarsaAi builds custom AI agents and integrations that connect your apps, automate cross-departmental workflows, and let AI carry the operational load.";
+  const metaTitle = `${appConfig.name} | AI Agents That Eliminate Manual Operations`;
+  const metaDescription = `${appConfig.name} helps businesses automate repetitive work across operations, support, finance and compliance using governed AI workflows.`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -54,32 +55,15 @@ const Home = () => {
       <Layout>
         <Hero heroRef={heroRef} />
         <Features heroRef={heroRef} />
+        {/* Outcome-led story: problem → result → what we build → why us → method → integrations → self-assessment. */}
         <Suspense fallback={null}>
-          <Pillars />
-        </Suspense>
-        <Suspense fallback={null}>
-          <CEOProfile />
-        </Suspense>
-        <Suspense fallback={null}>
-          <CoreFeatures />
-        </Suspense>
-        <Suspense fallback={null}>
-          <MobileApp />
-        </Suspense>
-        <Suspense fallback={null}>
-          <BusinessAccount />
-        </Suspense>
-        <Suspense fallback={null}>
+          <Problems />
+          <Outcomes />
+          <ExampleAutomations showMoreLink />
+          <WhyWarsaAi />
+          <Framework />
           <Integrations />
-        </Suspense>
-        <Suspense fallback={null}>
-          <SecurityCompliance />
-        </Suspense>
-        <Suspense fallback={null}>
-          <Rollout />
-        </Suspense>
-        <Suspense fallback={null}>
-          <HowWeBuild />
+          <OpportunityScorecard />
         </Suspense>
         <Suspense fallback={null}>
           <Explore />

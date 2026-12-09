@@ -22,7 +22,7 @@ const Hero = ({ heroRef }: {
       <Container className="relative z-10">
         <StaggerContainer className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 md:gap-4 xl:gap-6 mb-4 md:mb-8">
           <AnimateOnView>
-            <Badge variant="color">AI Strategy & Implementation · London</Badge>
+            <Badge variant="color">Governed AI Automation · London</Badge>
           </AnimateOnView>
           <AnimateOnView delay={0.1}>
             <Badge variant="color">
@@ -33,13 +33,13 @@ const Hero = ({ heroRef }: {
 
         <AnimateOnView blur className="text-center max-w-3xl mx-auto md:mb-6 mb-4" delay={0.2}>
           <h1 className="h1 text-white">
-            Intelligent Ecosystems for 24/7 Operational Continuity
+            AI Agents That Eliminate Manual Operations
           </h1>
         </AnimateOnView>
 
         <AnimateOnView className="text-center max-w-2xl mx-auto lg:mb-10 md:mb-8 mb-6" delay={0.3}>
           <p className="text-lg text-muted">
-            We design and build custom AI agents that connect the tools you already use, from CRM to finance to support, so routine work runs as governed, monitored workflows with a measurable return on investment (ROI).
+            We help businesses automate repetitive work across operations, support, finance and compliance using governed AI workflows that plug into the tools you already use.
           </p>
         </AnimateOnView>
 
@@ -54,7 +54,7 @@ const Hero = ({ heroRef }: {
           </AnimateOnView>
           <AnimateOnView delay={0.5}>
             <Button variant="outline" asChild className={`border-white/25 text-white hover:bg-white/10 ${focusRing}`}>
-              <Link to={appConfig.cta.briefHref}>{appConfig.cta.secondary}</Link>
+              <Link to="/#examples">See Example Workflows</Link>
             </Button>
           </AnimateOnView>
         </StaggerContainer>
@@ -62,10 +62,10 @@ const Hero = ({ heroRef }: {
         <AnimateOnView delay={0.55} className="mx-auto mt-4 mb-10 max-w-[560px] text-center">
           <p className="text-sm text-muted">{appConfig.cta.auditNote}</p>
           <Link
-            to="/pricing"
+            to="/#scorecard"
             className={`mt-3 inline-block text-sm font-medium text-white underline underline-offset-4 hover:text-brand-sky ${focusRing}`}
           >
-            See Services &amp; Pricing
+            Check your AI opportunity score
           </Link>
         </AnimateOnView>
 

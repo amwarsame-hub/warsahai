@@ -28,10 +28,11 @@ const linkGroups: FooterGroup[] = [
   {
     heading: "Product",
     links: [
+      { title: "Solutions", href: "/solutions" },
       { title: "Services", href: "/features" },
-      { title: "How We Build", href: "/#how-we-build" },
+      { title: "Our Framework", href: "/#framework" },
       { title: "Pricing", href: "/pricing" },
-      { title: "Book an Efficiency Audit", href: "/contact" },
+      { title: "Book an AI Audit", href: "/contact" },
     ],
     more: { title: "Explore more", href: "/#explore" },
   },

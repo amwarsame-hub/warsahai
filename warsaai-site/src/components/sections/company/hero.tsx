@@ -34,7 +34,7 @@ const CompanyHero = () => {
                     <AnimateOnView delay={0.4}>
                         <Button asChild className="bg-primary text-white hover:bg-primary/90">
                             <Link to="/contact">
-                                Book an Efficiency Audit
+                                Book an AI Audit
                                 <ArrowRight className="w-5 h-5 ml-1" />
                             </Link>
                         </Button>

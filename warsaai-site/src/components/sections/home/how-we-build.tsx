@@ -627,7 +627,7 @@ const HowWeBuild = () => {
         <AnimateOnView once className="text-center">
           <p className="h5 mb-2">See what WarsaAi could build for your team</p>
           <p className="mx-auto mb-6 max-w-[620px] text-card-foreground">
-            Book a free 30-minute Efficiency Audit. We'll walk through your workflow, the tools it needs to connect to, your
+            Book a free 30-minute AI Audit. We'll walk through your workflow, the tools it needs to connect to, your
             governance requirements and how you'd roll it out.
           </p>
           <div className="flex flex-wrap justify-center gap-3">

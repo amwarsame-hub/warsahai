@@ -42,7 +42,7 @@ const PlanDetails = ({ planName, price, description, features }: PlanDetailsProp
                   asChild
                 >
                   <Link to="/contact">
-                    Book an Efficiency Audit <ArrowRight className="w-4 h-4" />
+                    Book an AI Audit <ArrowRight className="w-4 h-4" />
                   </Link>
                 </Button>
               </CardFooter>
