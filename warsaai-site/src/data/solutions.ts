@@ -6,6 +6,7 @@
  */
 import {
   Activity,
+  AlertCircle,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -13,7 +14,10 @@ import {
   ClipboardList,
   Clock,
   Compass,
+  FileCheck2,
   FileSearch,
+  FileText,
+  FlaskConical,
   GitBranch,
   Headphones,
   Inbox,
@@ -94,6 +98,12 @@ export interface ExampleAutomation {
   outcomeMetrics: { label: string; text: string }[];
   /** A first-person operational insight from the founder, specific to this agent. */
   founderInsight: string;
+  /** How the process runs today, before the agent is introduced (dedicated page only). */
+  currentState: string;
+  /** How the same process runs once the agent is live. */
+  automatedState: string;
+  timeSavings: string;
+  riskReduction: string;
 }
 
 export const exampleAutomations: ExampleAutomation[] = [
@@ -114,6 +124,12 @@ export const exampleAutomations: ExampleAutomation[] = [
     ],
     founderInsight:
       "In front-office support, a message that sits in a shared inbox for an hour is already a problem. The fix isn't always more people — it's making sure every message gets read, sorted and routed the same way, every time, whether it's 9am or 3am.",
+    currentState:
+      "A shared inbox is read in batches by whoever has time. Urgent and routine messages sit in the same unsorted queue, so priority depends on who opens it and when.",
+    automatedState:
+      "Every message is read the moment it arrives, categorised by type and urgency, and either routed to the right person with a drafted reply ready to approve, or flagged for direct attention.",
+    timeSavings: "First response time cut from hours to minutes, including outside office hours.",
+    riskReduction: "Nothing sits unread in a shared inbox waiting for someone to notice it.",
   },
   {
     id: "client-onboarding",
@@ -132,6 +148,12 @@ export const exampleAutomations: ExampleAutomation[] = [
     ],
     founderInsight:
       "I spent years onboarding institutional clients onto trading platforms — the slow part was never the paperwork itself, it was chasing the one missing document nobody had flagged. An agent that tracks and escalates gaps removes exactly that kind of hidden delay.",
+    currentState:
+      "A document checklist is emailed out, then tracked informally — a spreadsheet, a memory, a follow-up email when someone remembers. Gaps surface only when the client asks why they're still not live.",
+    automatedState:
+      "The checklist is sent automatically, uploads are checked against it in real time, and missing items are chased and escalated on a schedule — with every step logged.",
+    timeSavings: "Clients move from signed to active faster, with fewer stalled files sitting unnoticed.",
+    riskReduction: "Missing documents are chased automatically instead of being discovered weeks later.",
   },
   {
     id: "knowledge-assistant",
@@ -150,6 +172,12 @@ export const exampleAutomations: ExampleAutomation[] = [
     ],
     founderInsight:
       "The best infrastructure teams I worked with weren't the ones with the most documentation — they were the ones where anyone could actually find the answer in under a minute. That's the bar this agent is built to.",
+    currentState:
+      "A new question means opening Teams and asking whoever might know, or searching three different systems and hoping the answer is current.",
+    automatedState:
+      "The question is answered in seconds, sourced directly from your documentation, with the originating document linked so the answer can be checked.",
+    timeSavings: "Staff get a sourced answer without opening a ticket or waiting on a colleague.",
+    riskReduction: "Unanswerable questions are flagged to an owner instead of being guessed at or going unanswered.",
   },
   {
     id: "operations-monitoring",
@@ -168,6 +196,36 @@ export const exampleAutomations: ExampleAutomation[] = [
     ],
     founderInsight:
       "Trading systems don't get the luxury of finding out about a problem the next morning. Operational monitoring in a business context should work the same way — an exception gets flagged the moment it happens, not discovered in a weekly report.",
+    currentState:
+      "A process runs unattended, and a failure is noticed only when someone downstream spots that the output is missing or wrong — often a day or more later.",
+    automatedState:
+      "Every run is checked against what it should have produced. An exception raises an alert and a ticket immediately, with the context needed to fix it, and a daily report shows what ran and what didn't.",
+    timeSavings: "Exceptions are caught the moment they happen instead of surfacing in next week's report.",
+    riskReduction: "A backlog can't quietly build up behind a failure nobody has noticed yet.",
+  },
+  {
+    id: "compliance-workflow",
+    icon: FileCheck2,
+    title: "Compliance Workflow Agent",
+    audience: "Compliance, risk and audit teams",
+    does: ["Tracks evidence for every control", "Chases outstanding sign-offs", "Builds the audit file as work happens"],
+    flow: ["Control due", "Evidence requested", "Sign-off chased if late", "Evidence logged", "Audit log"],
+    tools: ["SharePoint", "Outlook", "ServiceNow"],
+    problem:
+      "Audit evidence usually gets assembled after the fact — someone spends days before the audit pulling together sign-offs and documents that should have been captured as the work happened.",
+    outcomeMetrics: [
+      { label: "Always audit-ready", text: "Evidence is captured as each control runs, not reconstructed afterwards." },
+      { label: "Fewer late sign-offs", text: "Outstanding approvals are chased automatically, before they become overdue." },
+      { label: "Less audit prep", text: "The file is already built when the auditor asks for it." },
+    ],
+    founderInsight:
+      "In regulated trading environments, the audit trail isn't optional paperwork — it's built into how the system runs. Compliance automation should work the same way: evidence captured as the control happens, not assembled under deadline pressure afterwards.",
+    currentState:
+      "Evidence for each control lives wherever the person who ran it happened to save it. Before an audit, someone spends days chasing sign-offs and reconstructing what happened and when.",
+    automatedState:
+      "Each control's evidence and sign-off are logged the moment they happen. Outstanding approvals are chased automatically, and the audit file is already complete when it's needed.",
+    timeSavings: "Audit preparation drops from days of reconstruction to a file that's already built.",
+    riskReduction: "A missed or late sign-off is caught and chased immediately, not discovered during the audit itself.",
   },
 ];
 
@@ -227,3 +285,27 @@ export const governedLifecycleStages: { title: string; text: string; icon: Lucid
   { title: "Audit", text: "Every request, decision and action is logged and timestamped.", icon: FileSearch },
   { title: "Improvement", text: "Logs are reviewed to tighten rules and remove unnecessary approvals.", icon: RefreshCw },
 ];
+
+/**
+ * A third named model: where an organisation sits on the path to governed
+ * automation. Shown on /solutions directly after the Opportunity Scorecard,
+ * whose score maps onto these five levels via readinessLevelFor.
+ */
+export const readinessModelName = `${appConfig.name} Automation Readiness Model™`;
+
+export const readinessLevels: { title: string; text: string; icon: LucideIcon }[] = [
+  { title: "Ad Hoc", text: "Work happens the same way it always has — manual, undocumented, and dependent on whoever is available.", icon: AlertCircle },
+  { title: "Documented", text: "The process is written down, but it still runs entirely by hand, every time.", icon: FileText },
+  { title: "Piloted", text: "One or two steps are automated as a trial, usually the easiest and most visible ones.", icon: FlaskConical },
+  { title: "Governed", text: "Automation runs with permissions, approvals and audit logging in place, not just a script someone built.", icon: ShieldCheck },
+  { title: "Optimising", text: "Monitoring data feeds back into the process, continuously removing friction and extending automation further.", icon: TrendingUp },
+];
+
+/** Maps the Opportunity Scorecard's 0–12 score onto a 1-indexed readiness level. */
+export const readinessLevelFor = (score: number): number => {
+  if (score >= 11) return 5;
+  if (score >= 9) return 4;
+  if (score >= 6) return 3;
+  if (score >= 3) return 2;
+  return 1;
+};

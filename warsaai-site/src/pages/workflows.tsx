@@ -1,6 +1,7 @@
 import Layout from "@/components/layout";
 import FounderInsight from "@/components/sections/shared/founder-insight";
 import PageHero from "@/components/sections/shared/page-hero";
+import GovernedLifecycle from "@/components/sections/solutions/governed-lifecycle";
 import AutomationPipeline from "@/components/sections/workflows/automation-pipeline";
 import DashboardPreview from "@/components/sections/workflows/dashboard-preview";
 import WorkflowHub from "@/components/sections/workflows/hub";
@@ -44,6 +45,7 @@ const Workflows = () => {
         <FounderInsight quote={founderInsights.workflows} />
         <WorkflowHub />
         <Platforms />
+        <GovernedLifecycle />
         <DashboardPreview />
       </Layout>
     </>

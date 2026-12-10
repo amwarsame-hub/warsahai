@@ -1,6 +1,5 @@
 import Layout from "@/components/layout";
-import CEOProfile from "@/components/sections/company/ceo-profile";
-import FounderStory from "@/components/sections/company/founder-story";
+import FounderTeaser from "@/components/sections/company/founder-teaser";
 import GlobalLocations from "@/components/sections/company/global-locations";
 import CompanyHero from "@/components/sections/company/hero";
 import HeroImage from "@/components/sections/company/hero-image";
@@ -55,10 +54,7 @@ const CompanyPage = () => {
                 </Suspense>
                 <Suspense fallback={null}>
                 </Suspense>
-                <Suspense fallback={null}>
-                    <CEOProfile />
-                </Suspense>
-                <FounderStory />
+                <FounderTeaser />
                 <FounderInsight quote={founderInsights.company} />
                 <Suspense fallback={null}>
                     <TeamProfiles />

@@ -24,7 +24,21 @@ const SolutionDetail = ({ id }: SolutionDetailProps) => {
   const automation = exampleAutomations.find((item) => item.id === id);
   if (!automation) return null;
 
-  const { icon: Icon, title, audience, does, flow, tools, problem, outcomeMetrics, founderInsight } = automation;
+  const {
+    icon: Icon,
+    title,
+    audience,
+    does,
+    flow,
+    tools,
+    problem,
+    outcomeMetrics,
+    founderInsight,
+    currentState,
+    automatedState,
+    timeSavings,
+    riskReduction,
+  } = automation;
   const otherAutomations = exampleAutomations.filter((item) => item.id !== id);
 
   return (
@@ -73,6 +87,28 @@ const SolutionDetail = ({ id }: SolutionDetailProps) => {
           </div>
 
           <div>
+            <SectionHeading eyebrow="Before &amp; after" title="What actually changes" />
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-border bg-card p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Before</p>
+                <p className="mt-2 text-foreground">{currentState}</p>
+              </div>
+              <div className="rounded-xl border border-primary/30 bg-brand-sky/10 p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary">After</p>
+                <p className="mt-2 text-foreground">{automatedState}</p>
+              </div>
+            </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <p className="rounded-xl bg-secondary/60 p-4 text-sm text-foreground">
+                <span className="font-medium text-foreground">Time savings:</span> {timeSavings}
+              </p>
+              <p className="rounded-xl bg-secondary/60 p-4 text-sm text-foreground">
+                <span className="font-medium text-foreground">Risk reduction:</span> {riskReduction}
+              </p>
+            </div>
+          </div>
+
+          <div>
             <SectionHeading eyebrow="Outcomes" title="What changes once it's live" />
             <ul className="mt-6 grid list-none gap-4 p-0 sm:grid-cols-3">
               {outcomeMetrics.map(({ label, text }, index) => (
@@ -97,7 +133,7 @@ const SolutionDetail = ({ id }: SolutionDetailProps) => {
       <section className="pb-16 md:pb-20 xl:pb-28">
         <Container>
           <SectionHeading eyebrow="Keep exploring" title="Other solutions" />
-          <ul className="mt-6 grid list-none gap-4 p-0 sm:grid-cols-3">
+          <ul className="mt-6 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {otherAutomations.map((other, index) => (
               <li key={other.id}>
                 <AnimateOnView once y={30} delay={index * 0.05} className="h-full">

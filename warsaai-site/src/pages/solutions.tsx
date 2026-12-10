@@ -8,6 +8,7 @@ import IntegrationMap from "@/components/sections/solutions/integration-map";
 import OpportunityScorecard from "@/components/sections/solutions/opportunity-scorecard";
 import Outcomes from "@/components/sections/solutions/outcomes";
 import Problems from "@/components/sections/solutions/problems";
+import ReadinessModel from "@/components/sections/solutions/readiness-model";
 import RoiCalculator from "@/components/sections/solutions/roi-calculator";
 import WhyWarsaAi from "@/components/sections/solutions/why-warsaai";
 import SEO from "@/components/seo";
@@ -20,7 +21,7 @@ import { Link } from "react-router-dom";
 
 const Solutions = () => {
   const description =
-    "AI agents for email triage, client onboarding, internal knowledge and operations monitoring. Built into Microsoft 365, your CRM and ERP, with governance and a full audit trail.";
+    "AI agents for email triage, client onboarding, internal knowledge, operations monitoring and compliance workflows. Built into Microsoft 365, your CRM and ERP, with governance and a full audit trail.";
 
   return (
     <>
@@ -55,6 +56,7 @@ const Solutions = () => {
         <WhyWarsaAi />
         <RoiCalculator />
         <OpportunityScorecard />
+        <ReadinessModel />
       </Layout>
     </>
   );

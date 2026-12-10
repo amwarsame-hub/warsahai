@@ -35,7 +35,9 @@ import EmailTriagePage from "./pages/solutions/email-triage";
 import ClientOnboardingPage from "./pages/solutions/client-onboarding";
 import KnowledgeAssistantPage from "./pages/solutions/knowledge-assistant";
 import OperationsMonitoringPage from "./pages/solutions/operations-monitoring";
+import ComplianceWorkflowPage from "./pages/solutions/compliance-workflow";
 import FrameworkPage from "./pages/framework";
+import FounderPage from "./pages/founder";
 import EnterprisePlan from "./pages/pricing/enterprise";
 import ProPlan from "./pages/pricing/pro";
 import StarterPlan from "./pages/pricing/starter";
@@ -67,7 +69,9 @@ const App = () => (
               <Route path="/solutions/client-onboarding" element={<ClientOnboardingPage />} />
               <Route path="/solutions/knowledge-assistant" element={<KnowledgeAssistantPage />} />
               <Route path="/solutions/operations-monitoring" element={<OperationsMonitoringPage />} />
+              <Route path="/solutions/compliance-workflow" element={<ComplianceWorkflowPage />} />
               <Route path="/framework" element={<FrameworkPage />} />
+              <Route path="/founder" element={<FounderPage />} />
               <Route path="/company" element={<Company />} />
               <Route path="/features" element={<Features />} />
               <Route path="/academy" element={<Academy />} />

@@ -20,7 +20,7 @@ const ExampleAutomations = ({ showMoreLink = false }: ExampleAutomationsProps) =
         <SectionHeading
           eyebrow="Example automations"
           title="What we actually build"
-          description="Four agents we deploy most often. Each one runs inside the tools your team already uses and writes every step to an audit log."
+          description="Five agents we deploy most often. Each one runs inside the tools your team already uses and writes every step to an audit log."
           action={
             showMoreLink ? (
               <Button asChild variant="outline">

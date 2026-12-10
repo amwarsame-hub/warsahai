@@ -3,6 +3,7 @@ import SectionHeading from "@/components/sections/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { cn } from "@/lib/utils";
+import { readinessLevelFor, readinessLevels } from "@/data/solutions";
 import { appConfig } from "@/utils/app-config";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { useState } from "react";
@@ -38,6 +39,7 @@ const OpportunityScorecard = () => {
   const complete = answered === questions.length;
   const score = Object.values(answers).reduce((sum, value) => sum + value, 0);
   const level = levelFor(score);
+  const readinessLevel = readinessLevels[readinessLevelFor(score) - 1];
 
   return (
     <section className="bg-brand-light md:py-20 xl:py-28 py-12 scroll-mt-24" id="scorecard">
@@ -97,6 +99,13 @@ const OpportunityScorecard = () => {
                     {level}
                   </p>
                   <p className="mt-4 text-muted">{results[level]}</p>
+                  <p className="mt-4 text-sm text-muted">
+                    That puts you around{" "}
+                    <Link to="/solutions#readiness-model" className="font-medium text-white underline hover:no-underline">
+                      Level {readinessLevelFor(score)}: {readinessLevel.title}
+                    </Link>{" "}
+                    on our Automation Readiness Model.
+                  </p>
                 </div>
               ) : (
                 <div>

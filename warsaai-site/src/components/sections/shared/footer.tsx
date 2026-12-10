@@ -33,6 +33,7 @@ const linkGroups: FooterGroup[] = [
       { title: "Client Onboarding Agent", href: "/solutions/client-onboarding" },
       { title: "Knowledge Assistant", href: "/solutions/knowledge-assistant" },
       { title: "Operations Monitoring", href: "/solutions/operations-monitoring" },
+      { title: "Compliance Workflow Agent", href: "/solutions/compliance-workflow" },
       { title: "Services", href: "/features" },
       { title: "Our Framework", href: "/framework" },
       { title: "Pricing", href: "/pricing" },
@@ -70,6 +71,7 @@ const linkGroups: FooterGroup[] = [
     heading: "Company",
     links: [
       { title: "About us", href: "/company" },
+      { title: "Meet the Founder", href: "/founder" },
       { title: "Security", href: "/security" },
       { title: "Privacy Policy", href: "/privacy-policy" },
       { title: "Terms & Conditions", href: "/terms-&-condition" },
