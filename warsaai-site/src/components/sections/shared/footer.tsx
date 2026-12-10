@@ -29,6 +29,10 @@ const linkGroups: FooterGroup[] = [
     heading: "Product",
     links: [
       { title: "Solutions", href: "/solutions" },
+      { title: "Email Triage Agent", href: "/solutions/email-triage" },
+      { title: "Client Onboarding Agent", href: "/solutions/client-onboarding" },
+      { title: "Knowledge Assistant", href: "/solutions/knowledge-assistant" },
+      { title: "Operations Monitoring", href: "/solutions/operations-monitoring" },
       { title: "Services", href: "/features" },
       { title: "Our Framework", href: "/#framework" },
       { title: "Pricing", href: "/pricing" },

@@ -3,6 +3,7 @@ import Features from "@/components/sections/home/features";
 import Hero from "@/components/sections/home/hero";
 import SEO from "@/components/seo";
 import { appConfig } from "@/utils/app-config";
+import { founderGeneralInsight } from "@/data/solutions";
 import { lazy, Suspense, useRef } from "react";
 
 // Lazy load below-the-fold components for code splitting
@@ -19,6 +20,7 @@ const ExampleAutomations = lazy(() => import("@/components/sections/solutions/ex
 const WhyWarsaAi = lazy(() => import("@/components/sections/solutions/why-warsaai"));
 const Framework = lazy(() => import("@/components/sections/solutions/framework"));
 const OpportunityScorecard = lazy(() => import("@/components/sections/solutions/opportunity-scorecard"));
+const FounderInsight = lazy(() => import("@/components/sections/shared/founder-insight"));
 
 const Home = () => {
   const heroRef = useRef<HTMLElement>(null);
@@ -58,6 +60,7 @@ const Home = () => {
         {/* Outcome-led story: problem → result → what we build → why us → method → integrations → self-assessment. */}
         <Suspense fallback={null}>
           <Problems />
+          <FounderInsight quote={founderGeneralInsight} />
           <Outcomes />
           <ExampleAutomations showMoreLink />
           <WhyWarsaAi />

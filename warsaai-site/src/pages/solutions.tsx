@@ -1,5 +1,6 @@
 import Layout from "@/components/layout";
 import PageHero from "@/components/sections/shared/page-hero";
+import FounderInsight from "@/components/sections/shared/founder-insight";
 import ExampleAutomations from "@/components/sections/solutions/example-automations";
 import Framework from "@/components/sections/solutions/framework";
 import IntegrationMap from "@/components/sections/solutions/integration-map";
@@ -12,6 +13,7 @@ import SEO from "@/components/seo";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { appConfig } from "@/utils/app-config";
+import { founderGeneralInsight } from "@/data/solutions";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -43,6 +45,7 @@ const Solutions = () => {
           </AnimateOnView>
         </PageHero>
         <Problems />
+        <FounderInsight quote={founderGeneralInsight} />
         <ExampleAutomations />
         <IntegrationMap />
         <Outcomes />

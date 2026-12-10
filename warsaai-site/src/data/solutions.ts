@@ -10,14 +10,18 @@ import {
   Briefcase,
   ClipboardCheck,
   Clock,
+  Compass,
   FileSearch,
   Headphones,
   Inbox,
   LineChart,
+  Map as MapIcon,
   ShieldCheck,
   Timer,
+  TrendingUp,
   UserPlus,
   Wallet,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { appConfig } from "@/utils/app-config";
@@ -79,6 +83,12 @@ export interface ExampleAutomation {
   /** Steps in the workflow diagram, in order. */
   flow: string[];
   tools: string[];
+  /** Longer problem statement, shown on the agent's own dedicated page. */
+  problem: string;
+  /** Specific, measurable outcomes for this agent (dedicated page only). */
+  outcomeMetrics: { label: string; text: string }[];
+  /** A first-person operational insight from the founder, specific to this agent. */
+  founderInsight: string;
 }
 
 export const exampleAutomations: ExampleAutomation[] = [
@@ -90,6 +100,15 @@ export const exampleAutomations: ExampleAutomation[] = [
     does: ["Reads incoming emails", "Categorises each request", "Drafts a response for review"],
     flow: ["Email arrives", "AI agent reads it", "Classified by type and urgency", "Reply drafted or routed", "Audit log"],
     tools: ["Outlook", "Teams", "CRM"],
+    problem:
+      "Shared inboxes fill up faster than any one team can read them. Urgent requests sit next to routine ones with no way to tell them apart until someone opens every message — so the customer who needed an answer in ten minutes waits as long as the one who didn't.",
+    outcomeMetrics: [
+      { label: "First response time", text: "Cut from hours to minutes, outside office hours included." },
+      { label: "Triage accuracy", text: "Every message categorised and routed the same way, every time." },
+      { label: "Review, not re-typing", text: "Staff approve or edit a drafted reply instead of writing from scratch." },
+    ],
+    founderInsight:
+      "In front-office support, a message that sits in a shared inbox for an hour is already a problem. The fix isn't always more people — it's making sure every message gets read, sorted and routed the same way, every time, whether it's 9am or 3am.",
   },
   {
     id: "client-onboarding",
@@ -99,6 +118,15 @@ export const exampleAutomations: ExampleAutomation[] = [
     does: ["Collects documents", "Tracks progress", "Escalates missing items"],
     flow: ["New client signed", "Document checklist sent", "Uploads checked", "Chases or escalates gaps", "Audit log"],
     tools: ["SharePoint", "Outlook", "CRM"],
+    problem:
+      "A signed deal doesn't make a client live — the paperwork does. The slowest part of onboarding is almost never the checklist itself; it's the one missing document nobody noticed until the client asked why they still can't use the service.",
+    outcomeMetrics: [
+      { label: "Time to live", text: "Clients move from signed to active faster, with fewer stalled files." },
+      { label: "Nothing falls through", text: "Missing items are chased automatically, not discovered weeks later." },
+      { label: "Consistent checklist", text: "Every client gets the same document requirements, tracked the same way." },
+    ],
+    founderInsight:
+      "I spent years onboarding institutional clients onto trading platforms — the slow part was never the paperwork itself, it was chasing the one missing document nobody had flagged. An agent that tracks and escalates gaps removes exactly that kind of hidden delay.",
   },
   {
     id: "knowledge-assistant",
@@ -108,6 +136,15 @@ export const exampleAutomations: ExampleAutomation[] = [
     does: ["Searches internal documentation", "Answers staff questions instantly", "Cites the source document"],
     flow: ["Question asked", "Searches your documents", "Answer with sources", "Flags gaps to an owner", "Audit log"],
     tools: ["Teams", "SharePoint", "Confluence"],
+    problem:
+      "The answer usually already exists somewhere — in a wiki page, a policy doc, a thread from eighteen months ago. The cost isn't writing it down twice; it's the time every new question spends waiting for someone who remembers where it lives.",
+    outcomeMetrics: [
+      { label: "Answered in seconds", text: "Staff get a sourced answer without opening a ticket or pinging a colleague." },
+      { label: "Always cited", text: "Every answer links back to the document it came from, so it can be checked." },
+      { label: "Gaps get surfaced", text: "Unanswerable questions are flagged to an owner instead of going unanswered." },
+    ],
+    founderInsight:
+      "The best infrastructure teams I worked with weren't the ones with the most documentation — they were the ones where anyone could actually find the answer in under a minute. That's the bar this agent is built to.",
   },
   {
     id: "operations-monitoring",
@@ -117,8 +154,21 @@ export const exampleAutomations: ExampleAutomation[] = [
     does: ["Watches key processes", "Creates alerts when something breaks", "Produces daily reports"],
     flow: ["Process runs", "Agent checks the result", "Exception detected", "Alert and ticket raised", "Audit log"],
     tools: ["Power Automate", "ERP", "ServiceNow"],
+    problem:
+      "Most teams find out a process failed when someone notices the output is missing or wrong — hours or days after it happened. By then the backlog has already built up and the fix starts from behind.",
+    outcomeMetrics: [
+      { label: "Caught in real time", text: "Exceptions are flagged the moment they happen, not in next week's report." },
+      { label: "Fewer surprises", text: "A ticket is raised automatically, with the context needed to act on it." },
+      { label: "Daily visibility", text: "A standing report shows what ran, what didn't, and why." },
+    ],
+    founderInsight:
+      "Trading systems don't get the luxury of finding out about a problem the next morning. Operational monitoring in a business context should work the same way — an exception gets flagged the moment it happens, not discovered in a weekly report.",
   },
 ];
+
+/** A general operational insight from the founder, shown near the Problems/Framework sections. */
+export const founderGeneralInsight =
+  "Most automation failures I've seen were never really technology failures — they were workflow failures: unclear ownership, missed hand-offs, a step nobody double-checked. That's why every engagement starts with mapping how the work actually happens today, before a single agent gets built.";
 
 /** Integration map: groups shown on the architecture diagram. */
 export const integrationGroups: { label: string; items: string[] }[] = [
@@ -148,11 +198,11 @@ export const whyWarsaAi = {
 
 export const frameworkName = `${appConfig.name} Operational Continuity Framework™`;
 
-export const frameworkStages: { title: string; text: string }[] = [
-  { title: "Discover", text: "Find the processes that cost the most time and carry the most risk." },
-  { title: "Map", text: "Document each step, owner, system and hand-off as it really runs today." },
-  { title: "Automate", text: "Build agents that connect your tools and run the routine steps." },
-  { title: "Govern", text: "Set permissions, approvals and audit logging before go-live." },
-  { title: "Monitor", text: "Watch every run, alert on exceptions and report on performance." },
-  { title: "Optimise", text: "Use the data to remove bottlenecks and extend to the next process." },
+export const frameworkStages: { title: string; text: string; icon: LucideIcon }[] = [
+  { title: "Discover", text: "Find the processes that cost the most time and carry the most risk.", icon: Compass },
+  { title: "Map", text: "Document each step, owner, system and hand-off as it really runs today.", icon: MapIcon },
+  { title: "Automate", text: "Build agents that connect your tools and run the routine steps.", icon: Zap },
+  { title: "Govern", text: "Set permissions, approvals and audit logging before go-live.", icon: ShieldCheck },
+  { title: "Monitor", text: "Watch every run, alert on exceptions and report on performance.", icon: Activity },
+  { title: "Optimise", text: "Use the data to remove bottlenecks and extend to the next process.", icon: TrendingUp },
 ];

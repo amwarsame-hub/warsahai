@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.warsaai.com/</loc></url>
   <url><loc>https://www.warsaai.com/solutions</loc></url>
+  <url><loc>https://www.warsaai.com/solutions/email-triage</loc></url>
+  <url><loc>https://www.warsaai.com/solutions/client-onboarding</loc></url>
+  <url><loc>https://www.warsaai.com/solutions/knowledge-assistant</loc></url>
+  <url><loc>https://www.warsaai.com/solutions/operations-monitoring</loc></url>
   <url><loc>https://www.warsaai.com/features</loc></url>
   <url><loc>https://www.warsaai.com/pricing</loc></url>
   <url><loc>https://www.warsaai.com/pricing/starter</loc></url>

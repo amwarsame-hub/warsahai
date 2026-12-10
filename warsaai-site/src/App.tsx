@@ -31,6 +31,10 @@ import Prompts from "./pages/prompts";
 import Training from "./pages/training";
 import Workflows from "./pages/workflows";
 import Solutions from "./pages/solutions";
+import EmailTriagePage from "./pages/solutions/email-triage";
+import ClientOnboardingPage from "./pages/solutions/client-onboarding";
+import KnowledgeAssistantPage from "./pages/solutions/knowledge-assistant";
+import OperationsMonitoringPage from "./pages/solutions/operations-monitoring";
 import EnterprisePlan from "./pages/pricing/enterprise";
 import ProPlan from "./pages/pricing/pro";
 import StarterPlan from "./pages/pricing/starter";
@@ -46,11 +50,22 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        {/* Test environment marker: not present on www.warsaai.com */}
+        <div
+          role="note"
+          className="pointer-events-none fixed bottom-3 left-3 z-[100] rounded-full bg-amber-400 px-3 py-1 text-xs font-semibold text-black shadow-lg"
+        >
+          TEST SITE
+        </div>
         <BrowserRouter>
           <AuthProvider>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/solutions" element={<Solutions />} />
+              <Route path="/solutions/email-triage" element={<EmailTriagePage />} />
+              <Route path="/solutions/client-onboarding" element={<ClientOnboardingPage />} />
+              <Route path="/solutions/knowledge-assistant" element={<KnowledgeAssistantPage />} />
+              <Route path="/solutions/operations-monitoring" element={<OperationsMonitoringPage />} />
               <Route path="/company" element={<Company />} />
               <Route path="/features" element={<Features />} />
               <Route path="/academy" element={<Academy />} />

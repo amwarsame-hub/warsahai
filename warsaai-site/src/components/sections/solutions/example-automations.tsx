@@ -45,7 +45,11 @@ const ExampleAutomations = ({ showMoreLink = false }: ExampleAutomationsProps) =
                           <Icon className="size-6" aria-hidden="true" />
                         </span>
                         <div>
-                          <h3 className="text-xl font-semibold text-foreground">{title}</h3>
+                          <h3 className="text-xl font-semibold text-foreground">
+                            <Link to={`/solutions/${id}`} className="hover:text-primary">
+                              {title}
+                            </Link>
+                          </h3>
                           <p className="text-sm text-muted-foreground">{audience}</p>
                         </div>
                       </div>
@@ -62,6 +66,14 @@ const ExampleAutomations = ({ showMoreLink = false }: ExampleAutomationsProps) =
                       <p className="text-sm text-muted-foreground">
                         <span className="font-medium text-foreground">Connects to:</span> {tools.join(" · ")}
                       </p>
+
+                      <Link
+                        to={`/solutions/${id}`}
+                        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                      >
+                        Read the full page
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </Link>
                     </div>
 
                     <div className="rounded-xl bg-secondary/60 p-3 md:p-4">
