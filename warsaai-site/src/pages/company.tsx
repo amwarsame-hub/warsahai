@@ -1,14 +1,17 @@
 import Layout from "@/components/layout";
 import CEOProfile from "@/components/sections/company/ceo-profile";
+import FounderStory from "@/components/sections/company/founder-story";
 import GlobalLocations from "@/components/sections/company/global-locations";
 import CompanyHero from "@/components/sections/company/hero";
 import HeroImage from "@/components/sections/company/hero-image";
 import Investors from "@/components/sections/company/investors";
 import Mission from "@/components/sections/company/mission";
+import FounderInsight from "@/components/sections/shared/founder-insight";
 import TeamOverview from "@/components/sections/company/team-overview";
 import TeamProfiles from "@/components/sections/company/team-profiles";
 import Vision from "@/components/sections/company/vision";
 import SEO from "@/components/seo";
+import { founderInsights } from "@/data/founder-insights";
 import { appConfig } from "@/utils/app-config";
 import { lazy, Suspense } from "react";
 const Operations = lazy(() => import("@/components/sections/company/operations"));
@@ -55,6 +58,8 @@ const CompanyPage = () => {
                 <Suspense fallback={null}>
                     <CEOProfile />
                 </Suspense>
+                <FounderStory />
+                <FounderInsight quote={founderInsights.company} />
                 <Suspense fallback={null}>
                     <TeamProfiles />
                 </Suspense>

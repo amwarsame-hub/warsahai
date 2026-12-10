@@ -3,6 +3,7 @@ import PageHero from "@/components/sections/shared/page-hero";
 import FounderInsight from "@/components/sections/shared/founder-insight";
 import ExampleAutomations from "@/components/sections/solutions/example-automations";
 import Framework from "@/components/sections/solutions/framework";
+import GovernedLifecycle from "@/components/sections/solutions/governed-lifecycle";
 import IntegrationMap from "@/components/sections/solutions/integration-map";
 import OpportunityScorecard from "@/components/sections/solutions/opportunity-scorecard";
 import Outcomes from "@/components/sections/solutions/outcomes";
@@ -50,6 +51,7 @@ const Solutions = () => {
         <IntegrationMap />
         <Outcomes />
         <Framework />
+        <GovernedLifecycle />
         <WhyWarsaAi />
         <RoiCalculator />
         <OpportunityScorecard />

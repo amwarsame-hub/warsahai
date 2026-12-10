@@ -4,11 +4,13 @@ import Curriculum from "@/components/sections/academy/curriculum";
 import PromptOfTheDay from "@/components/sections/academy/prompt-of-the-day";
 import Register from "@/components/sections/academy/register";
 import Sessions from "@/components/sections/academy/sessions";
+import FounderInsight from "@/components/sections/shared/founder-insight";
 import PageHero from "@/components/sections/shared/page-hero";
 import SEO from "@/components/seo";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { academyStats } from "@/data/academy-interactive";
+import { founderInsights } from "@/data/founder-insights";
 import { appConfig } from "@/utils/app-config";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -63,6 +65,7 @@ const Academy = () => {
           </AnimateOnView>
         </PageHero>
         <AcademyAbout />
+        <FounderInsight quote={founderInsights.academy} />
         <PromptOfTheDay />
         <Curriculum />
         <Sessions />

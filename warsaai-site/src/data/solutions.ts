@@ -8,14 +8,19 @@ import {
   Activity,
   BookOpen,
   Briefcase,
+  CheckCircle2,
   ClipboardCheck,
+  ClipboardList,
   Clock,
   Compass,
   FileSearch,
+  GitBranch,
   Headphones,
   Inbox,
   LineChart,
   Map as MapIcon,
+  PlayCircle,
+  RefreshCw,
   ShieldCheck,
   Timer,
   TrendingUp,
@@ -205,4 +210,20 @@ export const frameworkStages: { title: string; text: string; icon: LucideIcon }[
   { title: "Govern", text: "Set permissions, approvals and audit logging before go-live.", icon: ShieldCheck },
   { title: "Monitor", text: "Watch every run, alert on exceptions and report on performance.", icon: Activity },
   { title: "Optimise", text: "Use the data to remove bottlenecks and extend to the next process.", icon: TrendingUp },
+];
+
+/**
+ * A second named model: how any single automated action is actually allowed to run,
+ * end to end, rather than how an engagement is scoped (that's the Continuity
+ * Framework above). Shown on /solutions.
+ */
+export const governedLifecycleName = `${appConfig.name} Governed AI Lifecycle™`;
+
+export const governedLifecycleStages: { title: string; text: string; icon: LucideIcon }[] = [
+  { title: "Request", text: "A task is triggered — by a schedule, an event, or a person.", icon: ClipboardList },
+  { title: "Decision", text: "The agent decides what to do next, within limits set in advance.", icon: GitBranch },
+  { title: "Approval", text: "Anything above the agreed threshold waits for a human sign-off.", icon: CheckCircle2 },
+  { title: "Execution", text: "The approved action runs against your real systems.", icon: PlayCircle },
+  { title: "Audit", text: "Every request, decision and action is logged and timestamped.", icon: FileSearch },
+  { title: "Improvement", text: "Logs are reviewed to tighten rules and remove unnecessary approvals.", icon: RefreshCw },
 ];

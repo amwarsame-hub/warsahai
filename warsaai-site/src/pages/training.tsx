@@ -1,4 +1,5 @@
 import Layout from "@/components/layout";
+import FounderInsight from "@/components/sections/shared/founder-insight";
 import PageHero from "@/components/sections/shared/page-hero";
 import HowItWorks from "@/components/sections/training/how-it-works";
 import IncludedPrompts from "@/components/sections/training/included-prompts";
@@ -7,6 +8,7 @@ import Packages from "@/components/sections/training/packages";
 import SEO from "@/components/seo";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
+import { founderInsights } from "@/data/founder-insights";
 import { appConfig, mailto } from "@/utils/app-config";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -44,6 +46,7 @@ const Training = () => {
           </AnimateOnView>
         </PageHero>
         <HowItWorks />
+        <FounderInsight quote={founderInsights.training} />
         <Industries />
         <IncludedPrompts />
         <Packages />

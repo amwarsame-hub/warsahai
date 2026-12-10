@@ -1,14 +1,15 @@
 import Container from "@/components/container";
 import SectionHeading from "@/components/sections/shared/section-heading";
-import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
+import StageFlowDiagram from "@/components/sections/shared/stage-flow-diagram";
 import { frameworkName, frameworkStages } from "@/data/solutions";
-import { ArrowDown, ArrowRight } from "lucide-react";
-import { Fragment } from "react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 /**
  * The signature diagram: every engagement moves through these six stages in order,
  * shown as a connected flow rather than a flat card grid so it reads as one continuous
- * method, not six unrelated tips. Used on both the homepage and /solutions.
+ * method, not six unrelated tips. Used on both the homepage and /solutions, with a
+ * link through to the full /framework page for the detailed breakdown.
  */
 const Framework = () => {
   return (
@@ -18,39 +19,15 @@ const Framework = () => {
           eyebrow="Our method"
           title={frameworkName}
           description="Six stages we follow on every engagement, so automation is introduced safely and keeps improving after launch."
+          action={
+            <Link to="/framework" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80">
+              See the full framework
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          }
         />
 
-        <AnimateOnView once y={30}>
-          <div className="rounded-2xl border border-border bg-card p-4 md:p-8">
-            <ol className="flex list-none flex-col gap-0 p-0 lg:flex-row lg:items-start">
-              {frameworkStages.map(({ title, text, icon: Icon }, index) => {
-                const last = index === frameworkStages.length - 1;
-                return (
-                  <Fragment key={title}>
-                    <li className="flex gap-4 py-4 lg:flex-1 lg:flex-col lg:items-center lg:gap-0 lg:py-0 lg:text-center">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-primary bg-brand-frost text-primary lg:size-14">
-                        <Icon className="size-6" aria-hidden="true" />
-                      </span>
-                      <div className="lg:mt-4">
-                        <p className="font-heading text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          {String(index + 1).padStart(2, "0")}
-                        </p>
-                        <h3 className="mt-0.5 text-lg font-semibold text-foreground">{title}</h3>
-                        <p className="mt-1 max-w-[16rem] text-sm text-muted-foreground lg:mx-auto">{text}</p>
-                      </div>
-                    </li>
-                    {!last && (
-                      <li aria-hidden="true" className="flex items-center justify-center py-1 text-primary lg:mt-6 lg:py-0">
-                        <ArrowDown className="size-5 lg:hidden" />
-                        <ArrowRight className="hidden size-5 lg:block" />
-                      </li>
-                    )}
-                  </Fragment>
-                );
-              })}
-            </ol>
-          </div>
-        </AnimateOnView>
+        <StageFlowDiagram stages={frameworkStages} />
       </Container>
     </section>
   );

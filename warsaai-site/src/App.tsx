@@ -35,6 +35,7 @@ import EmailTriagePage from "./pages/solutions/email-triage";
 import ClientOnboardingPage from "./pages/solutions/client-onboarding";
 import KnowledgeAssistantPage from "./pages/solutions/knowledge-assistant";
 import OperationsMonitoringPage from "./pages/solutions/operations-monitoring";
+import FrameworkPage from "./pages/framework";
 import EnterprisePlan from "./pages/pricing/enterprise";
 import ProPlan from "./pages/pricing/pro";
 import StarterPlan from "./pages/pricing/starter";
@@ -66,6 +67,7 @@ const App = () => (
               <Route path="/solutions/client-onboarding" element={<ClientOnboardingPage />} />
               <Route path="/solutions/knowledge-assistant" element={<KnowledgeAssistantPage />} />
               <Route path="/solutions/operations-monitoring" element={<OperationsMonitoringPage />} />
+              <Route path="/framework" element={<FrameworkPage />} />
               <Route path="/company" element={<Company />} />
               <Route path="/features" element={<Features />} />
               <Route path="/academy" element={<Academy />} />

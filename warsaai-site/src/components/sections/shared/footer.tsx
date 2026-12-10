@@ -34,7 +34,7 @@ const linkGroups: FooterGroup[] = [
       { title: "Knowledge Assistant", href: "/solutions/knowledge-assistant" },
       { title: "Operations Monitoring", href: "/solutions/operations-monitoring" },
       { title: "Services", href: "/features" },
-      { title: "Our Framework", href: "/#framework" },
+      { title: "Our Framework", href: "/framework" },
       { title: "Pricing", href: "/pricing" },
       { title: "Book an AI Audit", href: "/contact" },
     ],

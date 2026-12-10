@@ -9,6 +9,36 @@ export const founder = {
     "Nearly 20 years in the front office at Goldman Sachs, BNP Paribas, and Rothesay — supporting electronic trading across FX, Equities, Fixed Income and Rates, leading client onboarding and infrastructure at institutional scale.",
     "Now applying that same operational rigour to AI — certified across six tools in 2026 and building this community to share what actually works.",
   ],
+  /** The journey shown on the Company page's founder story section, in order. */
+  journey: [
+    {
+      era: "Goldman Sachs",
+      period: "Electronic Trading",
+      lesson:
+        "Front-office systems don't get a second chance at launch day. I learned to treat every release as something that has to work correctly the first time, under load, with no quiet rollback plan.",
+    },
+    {
+      era: "BNP Paribas",
+      period: "Client Onboarding & Infrastructure",
+      lesson:
+        "The slowest part of any process is almost never the process itself — it's the one hand-off nobody owns. Fixing that mattered more than adding new tools.",
+    },
+    {
+      era: "Rothesay",
+      period: "Technology Infrastructure Leadership",
+      lesson:
+        "Migrating systems on-prem to cloud taught me that resilience is a design decision, not something you add later. Monitoring and fallbacks have to be there from day one.",
+    },
+    {
+      era: "WarsaAi",
+      period: "Founder & CEO",
+      lesson:
+        "AI agents fail for the same reasons trading systems used to: unclear ownership, no audit trail, no one watching when something breaks. WarsaAi exists to build automation the way critical systems are built — governed, monitored, accountable.",
+    },
+  ],
+  /** Why the move from trading infrastructure into AI automation, for the founder story section. */
+  whyAI:
+    "I didn't move into AI because it was trendy — I moved into it because I kept seeing the same failure pattern I'd spent two decades fixing in trading systems: processes nobody fully owned, breaking quietly, discovered too late. AI agents can either repeat that pattern at scale or fix it at scale. WarsaAi is my bet on the second outcome.",
   topSkills: [
     "Electronic Trading",
     "Front-Office Operations",

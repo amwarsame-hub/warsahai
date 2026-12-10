@@ -1,4 +1,5 @@
 import Layout from "@/components/layout";
+import FounderInsight from "@/components/sections/shared/founder-insight";
 import PageHero from "@/components/sections/shared/page-hero";
 import AutomationPipeline from "@/components/sections/workflows/automation-pipeline";
 import DashboardPreview from "@/components/sections/workflows/dashboard-preview";
@@ -7,6 +8,7 @@ import Platforms from "@/components/sections/workflows/platforms";
 import SEO from "@/components/seo";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
+import { founderInsights } from "@/data/founder-insights";
 import { appConfig } from "@/utils/app-config";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -39,6 +41,7 @@ const Workflows = () => {
           </AnimateOnView>
         </PageHero>
         <AutomationPipeline />
+        <FounderInsight quote={founderInsights.workflows} />
         <WorkflowHub />
         <Platforms />
         <DashboardPreview />
