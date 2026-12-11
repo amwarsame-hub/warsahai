@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="title desc">
+  <title id="title">WarsaAi Governance Dashboard</title>
+  <desc id="desc">A governance shield at centre, surrounded by permissions, approvals and audit log panels.</desc>
+  <rect width="1200" height="700" fill="#F8FAFC" />
+  <text x="600" y="56" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Governance Dashboard</text>
+
+  <g font-family="DM Sans, Arial, sans-serif">
+    <!-- central shield -->
+    <path d="M600 160 l80 32 v70 c0 60 -40 95 -80 112 c-40 -17 -80 -52 -80 -112 v-70 z" fill="#0F172A" />
+    <path d="M565 262 l26 26 l50 -58" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="600" y="410" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Governed</text>
+
+    <!-- connecting lines -->
+    <line x1="600" y1="160" x2="260" y2="230" stroke="#CBD5E1" stroke-width="2" />
+    <line x1="600" y1="160" x2="940" y2="230" stroke="#CBD5E1" stroke-width="2" />
+    <line x1="600" y1="374" x2="260" y2="470" stroke="#CBD5E1" stroke-width="2" />
+    <line x1="600" y1="374" x2="940" y2="470" stroke="#CBD5E1" stroke-width="2" />
+
+    <!-- four panels -->
+    <g>
+      <rect x="110" y="180" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="220" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">Permissions</text>
+      <text x="220" y="245" text-anchor="middle" font-size="11" fill="#475569">Scoped by system and action</text>
+    </g>
+    <g>
+      <rect x="870" y="180" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="980" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">Approvals</text>
+      <text x="980" y="245" text-anchor="middle" font-size="11" fill="#475569">Human sign-off above threshold</text>
+    </g>
+    <g>
+      <rect x="110" y="420" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="220" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">Audit Log</text>
+      <text x="220" y="485" text-anchor="middle" font-size="11" fill="#475569">Every action, timestamped</text>
+    </g>
+    <g>
+      <rect x="870" y="420" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+      <text x="980" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">Ownership</text>
+      <text x="980" y="485" text-anchor="middle" font-size="11" fill="#475569">A named owner per workflow</text>
+    </g>
+  </g>
+
+  <text x="600" y="660" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" fill="#94A3B8">warsaai.com</text>
+</svg>

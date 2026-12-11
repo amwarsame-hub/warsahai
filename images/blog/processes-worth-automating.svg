@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="How to identify processes worth automating">
+  <rect width="1200" height="900" fill="#F8FAFC" />
+  <circle cx="480" cy="330" r="60" fill="#F1F5F9" stroke="#2563EB" stroke-width="4" />
+  <circle cx="720" cy="330" r="60" fill="#2563EB" />
+  <line x1="540" y1="330" x2="660" y2="330" stroke="#94A3B8" stroke-width="4" />
+  <text x="480" y="340" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#2563EB">?</text>
+  <text x="720" y="340" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">✓</text>
+  <text x="600" y="560" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="38" font-weight="700" fill="#0F172A">How to Identify Processes</text>
+  <text x="600" y="615" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="38" font-weight="700" fill="#0F172A">Worth Automating</text>
+  <text x="600" y="665" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#475569">Where to start before building a single agent</text>
+  <text x="600" y="850" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#94A3B8">warsaai.com</text>
+</svg>

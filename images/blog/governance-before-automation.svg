@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Governance before automation">
+  <rect width="1200" height="900" fill="#F8FAFC" />
+  <circle cx="600" cy="330" r="120" fill="#F1F5F9" stroke="#2563EB" stroke-width="4" />
+  <path d="M600 260 l70 32 v70 c0 50 -35 80 -70 95 c-35 -15 -70 -45 -70 -95 v-70 z" fill="none" stroke="#2563EB" stroke-width="5" />
+  <path d="M568 335 l24 24 l48 -54" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="600" y="560" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="44" font-weight="700" fill="#0F172A">Governance Before</text>
+  <text x="600" y="615" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="44" font-weight="700" fill="#0F172A">Automation</text>
+  <text x="600" y="665" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#475569">A framework for small and mid-sized businesses</text>
+  <text x="600" y="850" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#94A3B8">warsaai.com</text>
+</svg>

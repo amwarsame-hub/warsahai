@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Operational continuity with AI">
+  <rect width="1200" height="900" fill="#F8FAFC" />
+  <circle cx="600" cy="330" r="110" fill="none" stroke="#2563EB" stroke-width="10" stroke-dasharray="30 18" />
+  <circle cx="600" cy="330" r="46" fill="#2563EB" />
+  <path d="M584 330 l12 14 l24 -28" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="600" y="560" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="38" font-weight="700" fill="#0F172A">Operational Continuity</text>
+  <text x="600" y="615" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="38" font-weight="700" fill="#0F172A">With AI</text>
+  <text x="600" y="665" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#475569">Keeping critical processes running when things go wrong</text>
+  <text x="600" y="850" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#94A3B8">warsaai.com</text>
+</svg>
