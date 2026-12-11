@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Why most AI projects fail">
+  <rect width="1200" height="900" fill="#F8FAFC" />
+  <circle cx="600" cy="330" r="110" fill="#F1F5F9" stroke="#2563EB" stroke-width="4" />
+  <line x1="600" y1="270" x2="600" y2="350" stroke="#2563EB" stroke-width="10" stroke-linecap="round" />
+  <circle cx="600" cy="385" r="8" fill="#2563EB" />
+  <text x="600" y="560" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="40" font-weight="700" fill="#0F172A">Why Most AI Projects</text>
+  <text x="600" y="615" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="40" font-weight="700" fill="#0F172A">Fail</text>
+  <text x="600" y="665" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#475569">And how to avoid being one of them</text>
+  <text x="600" y="850" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#94A3B8">warsaai.com</text>
+</svg>

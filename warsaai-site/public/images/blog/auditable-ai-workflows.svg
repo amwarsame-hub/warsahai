@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Building auditable AI workflows">
+  <rect width="1200" height="900" fill="#F8FAFC" />
+  <rect x="470" y="220" width="260" height="220" rx="16" fill="#F1F5F9" stroke="#2563EB" stroke-width="4" />
+  <line x1="510" y1="270" x2="690" y2="270" stroke="#2563EB" stroke-width="5" />
+  <line x1="510" y1="310" x2="690" y2="310" stroke="#2563EB" stroke-width="5" />
+  <line x1="510" y1="350" x2="630" y2="350" stroke="#2563EB" stroke-width="5" />
+  <circle cx="660" cy="400" r="26" fill="#2563EB" />
+  <path d="M648 400 l9 9 l17 -19" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="600" y="560" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="40" font-weight="700" fill="#0F172A">Building Auditable</text>
+  <text x="600" y="615" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="40" font-weight="700" fill="#0F172A">AI Workflows</text>
+  <text x="600" y="665" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" fill="#475569">What human-in-the-loop actually means</text>
+  <text x="600" y="850" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#94A3B8">warsaai.com</text>
+</svg>

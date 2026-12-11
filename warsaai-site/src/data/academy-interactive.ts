@@ -86,7 +86,7 @@ export const workflowDepartments: WorkflowDepartment[] = [
   {
     id: "finance",
     title: "Finance",
-    flows: ["Monthly P&L report generation", "Invoice reconciliation & alerts", "Budget variance weekly digest", "Expense approval summaries"],
+    flows: ["Monthly P&L report generation", "Invoice reconciliation & alerts", "Budget variance weekly digest", "Expense approval summaries", "Vendor payment run preparation"],
     apps: ["QuickBooks", "Xero", "Excel", "Sage", "Salesforce"],
   },
   {
@@ -98,19 +98,19 @@ export const workflowDepartments: WorkflowDepartment[] = [
   {
     id: "ops",
     title: "Operations",
-    flows: ["Supply chain exception alerts", "Vendor communication drafts", "Weekly project status reports", "KPI dashboard generation"],
+    flows: ["Supply chain exception alerts", "Vendor communication drafts", "Weekly project status reports", "KPI dashboard generation", "Process SOP documentation drafts"],
     apps: ["Monday.com", "Asana", "Jira", "Notion", "Zapier"],
   },
   {
     id: "compliance",
     title: "Compliance",
-    flows: ["Policy document review & flag", "Audit trail report generation", "Regulatory update digest", "Risk assessment summaries"],
+    flows: ["Policy document review & flag", "Audit trail report generation", "Regulatory update digest", "Risk assessment summaries", "Control evidence tracking"],
     apps: ["SharePoint", "DocuSign", "Confluence", "Power BI", "Teams"],
   },
   {
     id: "training",
     title: "Training",
-    flows: ["Course content generation", "Quiz & assessment creation", "Progress tracking emails", "Certificate & badge generation"],
+    flows: ["Course content generation", "Quiz & assessment creation", "Progress tracking emails", "Certificate & badge generation", "Skills gap analysis reports"],
     apps: ["Moodle", "Zoom", "Notion", "Google Drive", "Confluence"],
   },
   {
@@ -122,7 +122,7 @@ export const workflowDepartments: WorkflowDepartment[] = [
   {
     id: "security",
     title: "Security",
-    flows: ["Incident report drafting", "Access request processing", "Weekly security briefings", "Threat analysis summaries"],
+    flows: ["Incident report drafting", "Access request processing", "Weekly security briefings", "Threat analysis summaries", "Vulnerability scan summary digests"],
     apps: ["Microsoft 365", "Jira", "ServiceNow", "Confluence", "Sentinel"],
   },
 ];

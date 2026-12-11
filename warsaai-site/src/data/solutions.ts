@@ -7,6 +7,7 @@
 import {
   Activity,
   AlertCircle,
+  Banknote,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -25,6 +26,7 @@ import {
   Map as MapIcon,
   PlayCircle,
   RefreshCw,
+  Server,
   ShieldCheck,
   Timer,
   TrendingUp,
@@ -226,6 +228,54 @@ export const exampleAutomations: ExampleAutomation[] = [
       "Each control's evidence and sign-off are logged the moment they happen. Outstanding approvals are chased automatically, and the audit file is already complete when it's needed.",
     timeSavings: "Audit preparation drops from days of reconstruction to a file that's already built.",
     riskReduction: "A missed or late sign-off is caught and chased immediately, not discovered during the audit itself.",
+  },
+  {
+    id: "it-automation",
+    icon: Server,
+    title: "IT Automation Agent",
+    audience: "IT and infrastructure teams",
+    does: ["Triages incoming service desk tickets", "Handles routine access requests", "Tracks assets and licence renewals"],
+    flow: ["Ticket or request raised", "AI agent classifies and prioritises", "Routine requests actioned directly", "Complex cases escalated to IT staff", "Audit log"],
+    tools: ["ServiceNow", "Jira", "Microsoft 365", "Okta"],
+    problem:
+      "IT service desks spend as much time sorting tickets as resolving them. A password reset and a production outage land in the same queue, and the team finds out which was urgent only after opening both.",
+    outcomeMetrics: [
+      { label: "Faster resolution", text: "Routine requests — password resets, access grants — are actioned without waiting in the general queue." },
+      { label: "Consistent triage", text: "Every ticket is classified and prioritised the same way, whoever raised it." },
+      { label: "Nothing missed", text: "Asset and licence renewals are tracked automatically instead of surfacing as a surprise invoice." },
+    ],
+    founderInsight:
+      "Running infrastructure for trading systems taught me that most IT tickets aren't technically hard — they're just slow, because someone has to notice, classify and route them before anyone can act. An agent that does that triage step removes the biggest single delay in the service desk.",
+    currentState:
+      "Tickets land in a shared queue and are picked up in the order they arrive, or whenever someone has time, regardless of urgency.",
+    automatedState:
+      "Each ticket is classified and prioritised the moment it's raised. Routine requests are actioned directly; anything unusual is escalated with the context already attached.",
+    timeSavings: "Routine access and account requests are resolved without sitting in the general ticket queue.",
+    riskReduction: "Licence and asset renewals are tracked automatically, so nothing lapses unnoticed.",
+  },
+  {
+    id: "finance-automation",
+    icon: Banknote,
+    title: "Finance Automation Agent",
+    audience: "Finance and accounts teams",
+    does: ["Reconciles transactions against statements", "Flags variances for review", "Prepares recurring reports on schedule"],
+    flow: ["Transactions and invoices arrive", "Agent matches them against records", "Variances flagged for review", "Reports generated on schedule", "Audit log"],
+    tools: ["QuickBooks", "Xero", "Excel", "Sage"],
+    problem:
+      "Month-end closes slow down for the same reason every month: someone has to manually match transactions against statements and chase down whatever doesn't line up, usually under deadline pressure.",
+    outcomeMetrics: [
+      { label: "Faster close", text: "Reconciliation runs continuously instead of being batched into an end-of-month scramble." },
+      { label: "Variances caught early", text: "Mismatches are flagged as they appear, not discovered during the close." },
+      { label: "Reports on time, every time", text: "Recurring reports are generated on schedule without anyone needing to remember to run them." },
+    ],
+    founderInsight:
+      "In trading operations, a reconciliation break that sits unflagged for a day is a serious problem — the same logic applies to finance teams, just at a slower clock speed. Catching the variance the moment it appears, instead of at month-end, is the whole point.",
+    currentState:
+      "Transactions are reconciled in a batch at month-end, with variances discovered and chased down under the pressure of a closing deadline.",
+    automatedState:
+      "Transactions are matched against statements as they arrive. Variances are flagged for review immediately, and recurring reports are built and delivered on schedule.",
+    timeSavings: "Month-end reconciliation shifts from a multi-day scramble to a short review of pre-flagged exceptions.",
+    riskReduction: "A mismatch is caught the day it appears, not discovered weeks later during the close.",
   },
 ];
 

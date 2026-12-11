@@ -34,6 +34,8 @@ const linkGroups: FooterGroup[] = [
       { title: "Knowledge Assistant", href: "/solutions/knowledge-assistant" },
       { title: "Operations Monitoring", href: "/solutions/operations-monitoring" },
       { title: "Compliance Workflow Agent", href: "/solutions/compliance-workflow" },
+      { title: "IT Automation Agent", href: "/solutions/it-automation" },
+      { title: "Finance Automation Agent", href: "/solutions/finance-automation" },
       { title: "Services", href: "/features" },
       { title: "Our Framework", href: "/framework" },
       { title: "Pricing", href: "/pricing" },
@@ -72,9 +74,21 @@ const linkGroups: FooterGroup[] = [
     links: [
       { title: "About us", href: "/company" },
       { title: "Meet the Founder", href: "/founder" },
+      { title: "Brand Guidelines", href: "/brand" },
       { title: "Security", href: "/security" },
       { title: "Privacy Policy", href: "/privacy-policy" },
       { title: "Terms & Conditions", href: "/terms-&-condition" },
+    ],
+  },
+  {
+    heading: "Trust",
+    links: [
+      { title: "Governance", href: "/governance" },
+      { title: "AI Ethics", href: "/ai-ethics" },
+      { title: "Data Handling", href: "/data-handling" },
+      { title: "Discovery Process", href: "/discovery" },
+      { title: "Implementation Process", href: "/implementation" },
+      { title: "Support Process", href: "/support" },
     ],
   },
   {

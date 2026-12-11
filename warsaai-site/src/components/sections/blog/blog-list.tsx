@@ -6,12 +6,19 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useBlogPosts, useCategories } from "@/hooks/use-blog";
 import { useSearchParams } from "react-router-dom";
 
-const BlogList = () => {
+interface BlogListProps {
+  /** Article to leave out of the grid, e.g. the one already shown in full above it. */
+  excludeSlug?: string;
+  heading?: string;
+}
+
+const BlogList = ({ excludeSlug, heading }: BlogListProps = {}) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategory = searchParams.get("category") || undefined;
 
   const { data: categories = [], isLoading: categoriesLoading } = useCategories();
-  const { data: filteredPosts = [], isLoading: postsLoading } = useBlogPosts(selectedCategory);
+  const { data: posts = [], isLoading: postsLoading } = useBlogPosts(selectedCategory);
+  const filteredPosts = excludeSlug ? posts.filter((p) => p.slug !== excludeSlug) : posts;
 
   const handleCategoryFilter = (category: string | null) => {
     if (category) {
@@ -24,6 +31,7 @@ const BlogList = () => {
   return (
     <section className="md:pt-20 xl:pt-32 pt-12 md:pb-20 xl:pb-32 pb-12">
       <Container className="space-y-2xl">
+        {heading && <h2 className="h2 text-center">{heading}</h2>}
         {/* Category Filter */}
         <div className="flex flex-wrap items-center gap-3 justify-center">
           <Button

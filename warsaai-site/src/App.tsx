@@ -36,8 +36,17 @@ import ClientOnboardingPage from "./pages/solutions/client-onboarding";
 import KnowledgeAssistantPage from "./pages/solutions/knowledge-assistant";
 import OperationsMonitoringPage from "./pages/solutions/operations-monitoring";
 import ComplianceWorkflowPage from "./pages/solutions/compliance-workflow";
+import ItAutomationPage from "./pages/solutions/it-automation";
+import FinanceAutomationPage from "./pages/solutions/finance-automation";
 import FrameworkPage from "./pages/framework";
 import FounderPage from "./pages/founder";
+import BrandPage from "./pages/brand";
+import GovernancePage from "./pages/trust/governance";
+import AiEthicsPage from "./pages/trust/ai-ethics";
+import DataHandlingPage from "./pages/trust/data-handling";
+import DiscoveryPage from "./pages/trust/discovery";
+import ImplementationPage from "./pages/trust/implementation";
+import SupportProcessPage from "./pages/trust/support";
 import EnterprisePlan from "./pages/pricing/enterprise";
 import ProPlan from "./pages/pricing/pro";
 import StarterPlan from "./pages/pricing/starter";
@@ -53,13 +62,6 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        {/* Test environment marker: not present on www.warsaai.com */}
-        <div
-          role="note"
-          className="pointer-events-none fixed bottom-3 left-3 z-[100] rounded-full bg-amber-400 px-3 py-1 text-xs font-semibold text-black shadow-lg"
-        >
-          TEST SITE
-        </div>
         <BrowserRouter>
           <AuthProvider>
             <Routes>
@@ -70,8 +72,17 @@ const App = () => (
               <Route path="/solutions/knowledge-assistant" element={<KnowledgeAssistantPage />} />
               <Route path="/solutions/operations-monitoring" element={<OperationsMonitoringPage />} />
               <Route path="/solutions/compliance-workflow" element={<ComplianceWorkflowPage />} />
+              <Route path="/solutions/it-automation" element={<ItAutomationPage />} />
+              <Route path="/solutions/finance-automation" element={<FinanceAutomationPage />} />
               <Route path="/framework" element={<FrameworkPage />} />
               <Route path="/founder" element={<FounderPage />} />
+              <Route path="/brand" element={<BrandPage />} />
+              <Route path="/governance" element={<GovernancePage />} />
+              <Route path="/ai-ethics" element={<AiEthicsPage />} />
+              <Route path="/data-handling" element={<DataHandlingPage />} />
+              <Route path="/discovery" element={<DiscoveryPage />} />
+              <Route path="/implementation" element={<ImplementationPage />} />
+              <Route path="/support" element={<SupportProcessPage />} />
               <Route path="/company" element={<Company />} />
               <Route path="/features" element={<Features />} />
               <Route path="/academy" element={<Academy />} />

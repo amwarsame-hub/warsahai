@@ -3,7 +3,6 @@ import BlogDetailsContent from "@/components/sections/blog/blog-details-content"
 import BlogDetailsHero from "@/components/sections/blog/blog-details-hero";
 import BlogList from "@/components/sections/blog/blog-list";
 import BlogHero from "@/components/sections/blog/hero";
-import MoreBlogs from "@/components/sections/blog/more-blogs";
 import SEO from "@/components/seo";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useBlogPosts } from "@/hooks/use-blog";
@@ -70,7 +69,7 @@ const Blog = () => {
       <Layout>
         <BlogDetailsHero post={latest} />
         <BlogDetailsContent post={latest} />
-        <MoreBlogs excludeSlug={latest.slug} title="More articles" limit={6} />
+        <BlogList excludeSlug={latest.slug} heading="Resource Centre" />
       </Layout>
     </>
   );
