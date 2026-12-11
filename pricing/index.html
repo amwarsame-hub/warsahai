@@ -51,6 +51,9 @@
           VdkEdgeWebchat.mount({
             ...webchat,
             mode: "bubble",
+            // Default is "phones" (narrow portrait only); force the close/X button
+            // to always render so desktop, tablets, and landscape phones get it too.
+            closeButton: "always",
             baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
             botId: "152a9d7a-b071-47ba-aec1-034a8d0fc33b",
           })
