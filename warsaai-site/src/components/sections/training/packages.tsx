@@ -3,7 +3,8 @@ import SectionHeading from "@/components/sections/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { trainingPackages } from "@/data/academy-content";
-import { appConfig, mailto } from "@/utils/app-config";
+import { EmailEnquiry, EmailLink } from "@/components/email-compose";
+import { appConfig } from "@/utils/app-config";
 import { cn } from "@/lib/utils";
 import { ArrowRight, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -44,12 +45,14 @@ const Packages = () => {
                     </div>
                     <p className="text-sm text-muted-foreground mt-1">{item.text}</p>
                   </div>
-                  <Button asChild variant={featured ? "default" : "white"} className="self-start sm:self-auto">
-                    <a href={mailto(`Training Enquiry - ${item.name}`)}>
-                      Enquire
-                      <ArrowRight className="w-5 h-5" />
-                    </a>
-                  </Button>
+                  <EmailEnquiry subject={`Training Enquiry - ${item.name}`}>
+                    {(open) => (
+                      <Button type="button" onClick={open} variant={featured ? "default" : "white"} className="self-start sm:self-auto">
+                        Enquire
+                        <ArrowRight className="w-5 h-5" />
+                      </Button>
+                    )}
+                  </EmailEnquiry>
                 </li>
               );
             })}
@@ -63,13 +66,13 @@ const Packages = () => {
               <ArrowRight className="w-5 h-5" />
             </Link>
           </Button>
-          <a
-            href={mailto("AI Training Enquiry")}
+          <EmailLink
+            subject="AI Training Enquiry"
             className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
           >
             <Mail className="size-4" />
             {appConfig.contact.email}
-          </a>
+          </EmailLink>
         </div>
       </Container>
     </section>

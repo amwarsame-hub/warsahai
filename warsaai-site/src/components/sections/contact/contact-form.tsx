@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "@/hooks/use-toast";
-import { cn } from "@/lib/utils";
+import { EmailComposeDialog } from "@/components/email-compose";
+import { appConfig } from "@/utils/app-config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
@@ -38,8 +38,7 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 const ContactForm = () => {
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ subject: string; body: string } | null>(null);
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -52,48 +51,22 @@ const ContactForm = () => {
     },
   });
 
-  const onSubmit = async (data: ContactFormValues) => {
-    try {
-
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 500));
-
-      // Show success toast
-      toast({
-        title: "Message sent successfully!",
-        description: "We'll get back to you as soon as possible.",
-        variant: "default",
-      });
-
-      // Reset form
-      form.reset();
-
-      // Show success state
-      setIsSuccess(true);
-
-      // Reset success state after 3 seconds
-      setTimeout(() => {
-        setIsSuccess(false);
-      }, 3000);
-      
-      // Clear any previous errors
-      setError(null);
-    } catch (error) {
-      // Show error toast
-      toast({
-        title: "Failed to send message",
-        description: "Please try again later or contact us directly.",
-        variant: "destructive",
-      });
-      
-      // Show error state
-      setError("Failed to send message. Please try again later.");
-      
-      // Reset error state after 5 seconds
-      setTimeout(() => {
-        setError(null);
-      }, 5000);
-    }
+  // The form used to fake a "Message sent successfully!" without sending anything.
+  // It now prepares the email and opens the shared email panel (Gmail / Outlook /
+  // email app / copy), so the enquiry really reaches the inbox.
+  const onSubmit = (data: ContactFormValues) => {
+    setDraft({
+      subject: `${appConfig.cta.primary}: ${data.subject}`,
+      body: [
+        `Name: ${data.firstName} ${data.lastName}`,
+        `Work email: ${data.email}`,
+        data.phone ? `Phone: ${data.phone}` : null,
+        "",
+        data.message,
+      ]
+        .filter((line) => line !== null)
+        .join("\n"),
+    });
   };
 
   return (
@@ -106,8 +79,8 @@ const ContactForm = () => {
           </h1>
           <p className="">
             Discuss custom AI agents, app integrations or cross-departmental
-            workflows with WarsaAi. Contact Ahmed directly: ahmed@warsaai.com ·
-            +44 7450 209184 · London, UK · @warsaa_ai.
+            workflows with {appConfig.name}. Contact Ahmed directly: {appConfig.contact.email} ·
+            {" "}{appConfig.contact.phone} · {appConfig.contact.location} · {appConfig.contact.handle}.
           </p>
         </div>
 
@@ -235,31 +208,23 @@ const ContactForm = () => {
               <Button
                 type="submit"
                 className="bg-primary text-white hover:bg-primary/90 w-full"
-                disabled={form.formState.isSubmitting}
               >
-                Book an AI Audit
+                {appConfig.cta.primary}
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              <p 
-                className={cn(
-                  "text-sm mt-2 min-h-[20px] transition-opacity duration-200",
-                  isSuccess ? "text-green-500 opacity-100" : "opacity-0 invisible"
-                )}
-              >
-                Message sent successfully! We'll get back to you soon.
-              </p>
-              <p 
-                className={cn(
-                  "text-sm mt-2 min-h-[20px] transition-opacity duration-200",
-                  error ? "text-red-500 opacity-100" : "opacity-0 invisible"
-                )}
-              >
-                {error}
+              <p className="mt-2 text-sm text-muted-foreground">
+                Next, choose Gmail, Outlook or your email app to send it.
               </p>
             </div>
           </form>
         </Form>
       </Container>
+      <EmailComposeDialog
+        open={draft !== null}
+        onOpenChange={(open) => !open && setDraft(null)}
+        subject={draft?.subject ?? ""}
+        body={draft?.body ?? ""}
+      />
     </section>
   );
 };

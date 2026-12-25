@@ -1,4 +1,5 @@
 import Container from "@/components/container";
+import { EmailLink } from "@/components/email-compose";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
@@ -18,7 +19,7 @@ const SkillGroup = ({ label, children }: { label: React.ReactNode; children: Rea
 const CEOProfile = () => {
     const { contact, social } = appConfig;
     const contacts = [
-        { icon: Mail, label: contact.email, href: `mailto:${contact.email}` },
+        { icon: Mail, label: contact.email, email: true },
         { icon: Phone, label: contact.phone, href: `tel:${contact.phone.replace(/\s/g, "")}` },
         { icon: MapPin, label: contact.location },
         { icon: AtSign, label: contact.handle.replace(/^@/, ""), href: social.instagram },
@@ -57,7 +58,7 @@ const CEOProfile = () => {
 
                     <AnimateOnView once delay={0.2}>
                         <ul className="mt-8 flex flex-wrap gap-3">
-                            {contacts.map(({ icon: Icon, label, href }) => {
+                            {contacts.map(({ icon: Icon, label, href, email }: { icon: typeof Mail; label: string; href?: string; email?: boolean }) => {
                                 const className =
                                     "inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm text-card-foreground";
                                 const content = (
@@ -68,7 +69,11 @@ const CEOProfile = () => {
                                 );
                                 return (
                                     <li key={label}>
-                                        {href ? (
+                                        {email ? (
+                                            <EmailLink className={`${className} transition-colors hover:border-primary hover:text-primary`}>
+                                                {content}
+                                            </EmailLink>
+                                        ) : href ? (
                                             <a
                                                 href={href}
                                                 className={`${className} transition-colors hover:border-primary hover:text-primary`}

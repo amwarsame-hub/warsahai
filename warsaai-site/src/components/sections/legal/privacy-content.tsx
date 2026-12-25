@@ -1,4 +1,5 @@
 import { appConfig } from "@/utils/app-config";
+import { EmailLink } from "@/components/email-compose";
 import { Link } from "react-router-dom";
 import AiImplementations from "@/components/sections/legal/ai-implementations";
 
@@ -16,7 +17,7 @@ const PrivacyContent = () => {
             </p>
             <p>We are the data controller for the personal data described in this policy.</p>
             <p>
-                Contact us about privacy at <a href={`mailto:${email}`}>{email}</a>.
+                Contact us about privacy at <EmailLink to={email} subject="Privacy request" />.
             </p>
 
             <h3>2. The personal data we collect</h3>
@@ -180,7 +181,7 @@ const PrivacyContent = () => {
                 <li>stop using it where we rely on consent.</li>
             </ul>
             <p>
-                Email <a href={`mailto:${email}`}>{email}</a>. We will reply within one month. There is normally no
+                Email <EmailLink to={email} subject="Privacy request" />. We will reply within one month. There is normally no
                 charge.
             </p>
             <p>

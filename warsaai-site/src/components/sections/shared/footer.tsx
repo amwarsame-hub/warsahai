@@ -1,4 +1,5 @@
 import Container from "@/components/container";
+import { EmailLink } from "@/components/email-compose";
 import NewsletterForm from "@/components/newsletter-form";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { appConfig } from "@/utils/app-config";
@@ -21,7 +22,7 @@ const socialLinks = [
   { label: "Instagram", href: appConfig.social.instagram, icon: Instagram },
 ];
 
-type FooterLink = { title: string; href?: string; external?: boolean; badge?: string };
+type FooterLink = { title: string; href?: string; external?: boolean; badge?: string; /** Opens the shared email panel. */ email?: boolean };
 type FooterGroup = { heading: string; links: FooterLink[]; more?: FooterLink };
 
 /** Four grouped columns, about 20 links (WIT-14 item 8, down from about 35). Legal links sit in the bottom bar. */
@@ -63,7 +64,7 @@ const linkGroups: FooterGroup[] = [
       { title: "About us", href: "/company" },
       { title: "Meet the Founder", href: "/founder" },
       { title: "Contact us", href: "/contact" },
-      { title: appConfig.contact.email, href: `mailto:${appConfig.contact.email}`, external: true },
+      { title: appConfig.contact.email, email: true },
       { title: appConfig.contact.phone, href: `tel:${appConfig.contact.phone.replace(/s+/g, "")}`, external: true },
     ],
   },
@@ -82,6 +83,7 @@ const FooterItem = ({ link }: { link: FooterLink }) => {
       )}
     </>
   );
+  if (link.email) return <EmailLink className={linkClass}>{label}</EmailLink>;
   if (!link.href) return <span className="text-muted">{label}</span>;
   if (link.external) return <a href={link.href} className={linkClass}>{label}</a>;
   return <Link to={link.href} className={linkClass}>{label}</Link>;

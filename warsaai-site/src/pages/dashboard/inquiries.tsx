@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { EmailLink } from "@/components/email-compose";
 import { Helmet } from "react-helmet-async";
 import { useMutation } from "@tanstack/react-query";
 import { AlertTriangle, Loader2, Mail, RotateCcw, Sparkles } from "lucide-react";
@@ -79,9 +80,6 @@ const InquiryAssistant = () => {
   };
 
   const visitorEmail = form.visitorEmail.trim();
-  const mailtoHref = `mailto:${encodeURIComponent(visitorEmail)}?subject=${encodeURIComponent(
-    replySubject,
-  )}&body=${encodeURIComponent(replyBody)}`;
 
   return (
     <BlogLayout
@@ -278,13 +276,15 @@ const InquiryAssistant = () => {
                 <div className="flex flex-wrap items-center gap-3">
                   <CopyButton text={replyBody} label="Copy reply" inverted />
                   {visitorEmail && (
-                    <a
-                      href={mailtoHref}
+                    <EmailLink
+                      to={visitorEmail}
+                      subject={replySubject}
+                      body={replyBody}
                       className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-white/20 text-xs font-medium text-muted hover:border-white/50 hover:text-white transition-colors"
                     >
                       <Mail className="size-3.5" />
                       Open in email
-                    </a>
+                    </EmailLink>
                   )}
                   <span className="text-xs text-muted-foreground">
                     AI draft — read it through before you send.

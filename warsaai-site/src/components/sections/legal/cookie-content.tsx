@@ -1,4 +1,5 @@
 import { appConfig } from "@/utils/app-config";
+import { EmailLink } from "@/components/email-compose";
 import { Link } from "react-router-dom";
 import AiImplementations from "@/components/sections/legal/ai-implementations";
 
@@ -52,7 +53,7 @@ const CookieContent = () => {
             <h3>5. More information</h3>
             <p>
                 Our <Link to="/privacy-policy">Privacy Policy</Link> explains how we use personal data. Questions:{" "}
-                <a href={`mailto:${email}`}>{email}</a>.
+                <EmailLink to={email} />.
             </p>
         </>
     );

@@ -46,3 +46,20 @@ export const appConfig = {
 /** Builds a mailto: link to the site's contact address. */
 export const mailto = (subject: string, body?: string) =>
     `mailto:${appConfig.contact.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`
+
+/**
+ * Compose links for one email, for the shared email panel (components/email-compose.tsx).
+ * A bare mailto: depends on the visitor's PC having an email app set up; when it does not,
+ * browsers open a blank window. Gmail and Outlook on the web always work.
+ */
+export const composeLinks = ({ to = appConfig.contact.email, subject, body = "" }: { to?: string; subject: string; body?: string }) => {
+    const s = encodeURIComponent(subject);
+    const b = encodeURIComponent(body);
+    const t = encodeURIComponent(to);
+    return {
+        mailto: `mailto:${to}?subject=${s}${body ? `&body=${b}` : ""}`,
+        gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${t}&su=${s}&body=${b}`,
+        outlook: `https://outlook.live.com/mail/0/deeplink/compose?to=${t}&subject=${s}&body=${b}`,
+        outlookWork: `https://outlook.office.com/mail/deeplink/compose?to=${t}&subject=${s}&body=${b}`,
+    };
+}

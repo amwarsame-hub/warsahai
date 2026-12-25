@@ -1,7 +1,8 @@
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
-import { appConfig, mailto } from "@/utils/app-config";
+import { EmailComposeDialog } from "@/components/email-compose";
+import { appConfig } from "@/utils/app-config";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -13,18 +14,18 @@ const fieldClass =
 
 /**
  * Short two-field brief plus a calendar booking link (WIT-14 item 8), replacing
- * the free-text "quick brief" box. Submits through the visitor's email client.
+ * the free-text "quick brief" box. Submitting opens the shared email panel
+ * (Gmail / Outlook / email app / copy) rather than a bare mailto:, which opens a
+ * blank browser window on PCs with no email app set up.
  */
 const StartBuilding = () => {
   const [email, setEmail] = useState("");
   const [process, setProcess] = useState("");
+  const [composeOpen, setComposeOpen] = useState(false);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    window.location.href = mailto(
-      `${appConfig.name} — Quick brief`,
-      `Process to automate: ${process.trim()}\nReply to: ${email.trim()}`,
-    );
+    setComposeOpen(true);
   };
 
   return (
@@ -36,7 +37,7 @@ const StartBuilding = () => {
           </AnimateOnView>
           <AnimateOnView once delay={0.1}>
             <p className="mt-4 text-lg text-muted">
-              Two fields and it goes straight to the founder's inbox. Prefer to talk? Book a call instead.
+              Two fields, then send it from Gmail, Outlook or your email app. Prefer to talk? Book a call instead.
             </p>
           </AnimateOnView>
 
@@ -92,6 +93,12 @@ const StartBuilding = () => {
           </AnimateOnView>
         </div>
       </Container>
+      <EmailComposeDialog
+        open={composeOpen}
+        onOpenChange={setComposeOpen}
+        subject={`${appConfig.name} — Quick brief`}
+        body={`Process to automate: ${process.trim()}\nReply to: ${email.trim()}`}
+      />
     </section>
   );
 };

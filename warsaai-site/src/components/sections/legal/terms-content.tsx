@@ -1,4 +1,5 @@
 import { appConfig } from "@/utils/app-config";
+import { EmailLink } from "@/components/email-compose";
 import { Link } from "react-router-dom";
 import AiImplementations from "@/components/sections/legal/ai-implementations";
 
@@ -14,7 +15,7 @@ const TermsContent = () => {
             <p>
                 This website, www.warsaai.com, is operated by Ahmed Warsame, trading as WarsaAi (“WarsaAi”, “we”,
                 “us”), based in London, United Kingdom. You can contact us at{" "}
-                <a href={`mailto:${email}`}>{email}</a>.
+                <EmailLink to={email} />.
             </p>
 
             <h3>2. These terms</h3>
@@ -159,7 +160,7 @@ const TermsContent = () => {
 
             <h3>16. Contact</h3>
             <p>
-                Questions about these terms: <a href={`mailto:${email}`}>{email}</a>.
+                Questions about these terms: <EmailLink to={email} />.
             </p>
         </>
     );

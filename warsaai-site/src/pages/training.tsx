@@ -9,14 +9,15 @@ import SEO from "@/components/seo";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { founderInsights } from "@/data/founder-insights";
-import { appConfig, mailto } from "@/utils/app-config";
+import { EmailEnquiry } from "@/components/email-compose";
+import { appConfig } from "@/utils/app-config";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const bookingLink = mailto(
-  "Book a Live AI Training Session",
-  "Hi Ahmed,\n\nI'd like to book a live AI training session for my team.\n\nIndustry: [YOUR INDUSTRY]\nTeam size: [NUMBER OF PEOPLE]\nPreferred format: [ON-SITE / VIRTUAL]\n\nThank you.",
-);
+const bookingEmail = {
+  subject: "Book a Live AI Training Session",
+  body: "Hi Ahmed,\n\nI'd like to book a live AI training session for my team.\n\nIndustry: [YOUR INDUSTRY]\nTeam size: [NUMBER OF PEOPLE]\nPreferred format: [ON-SITE / VIRTUAL]\n\nThank you.",
+};
 
 const Training = () => {
   const description =
@@ -32,12 +33,14 @@ const Training = () => {
           subtitle="Wall Street-grade AI training brought to your team — built around your real workflows, documents, and industry. Get there smartly and compliantly, and see what your business looks like with AI built in."
         >
           <AnimateOnView delay={0.4}>
-            <Button asChild>
-              <a href={bookingLink}>
-                Book a Live Session
-                <ArrowRight className="w-5 h-5" />
-              </a>
-            </Button>
+            <EmailEnquiry {...bookingEmail}>
+              {(open) => (
+                <Button type="button" onClick={open}>
+                  Book a Live Session
+                  <ArrowRight className="w-5 h-5" />
+                </Button>
+              )}
+            </EmailEnquiry>
           </AnimateOnView>
           <AnimateOnView delay={0.5}>
             <Button variant="outline" asChild className="border-white/25 text-white hover:bg-white/10">

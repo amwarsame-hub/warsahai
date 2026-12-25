@@ -1,4 +1,5 @@
 import Container from "@/components/container";
+import { EmailLink } from "@/components/email-compose";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -113,9 +114,7 @@ const faqs: Faq[] = [
         <ul className="list-disc pl-5 mt-3 space-y-1">
           <li>
             Email:{" "}
-            <a href={`mailto:${appConfig.contact.email}`} className={linkClass}>
-              {appConfig.contact.email}
-            </a>
+            <EmailLink className={linkClass} />
           </li>
           <li>
             Phone:{" "}

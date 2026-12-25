@@ -2,17 +2,18 @@ import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
-import { appConfig, mailto } from "@/utils/app-config";
+import { EmailComposeDialog } from "@/components/email-compose";
+import { appConfig } from "@/utils/app-config";
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 
 const Register = () => {
+  const [email, setEmail] = useState<string | null>(null);
+
+  // Opens the shared email panel rather than a bare mailto: (blank window on PCs with no email app).
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
-    window.location.href = mailto(
-      `${appConfig.name} — Workshop Registration`,
-      `Hi,\n\nI would like to register for the next available ${appConfig.name} Saturday session.\n\nEmail: ${email}\n\nPlease send me the registration details.\n\nThank you.`,
-    );
+    setEmail(String(new FormData(event.currentTarget).get("email") ?? "").trim());
   };
 
   return (
@@ -49,6 +50,12 @@ const Register = () => {
           </p>
         </AnimateOnView>
       </Container>
+      <EmailComposeDialog
+        open={email !== null}
+        onOpenChange={(open) => !open && setEmail(null)}
+        subject={`${appConfig.name} — Workshop Registration`}
+        body={`Hi,\n\nI would like to register for the next available ${appConfig.name} Saturday session.\n\nEmail: ${email ?? ""}\n\nPlease send me the registration details.\n\nThank you.`}
+      />
     </section>
   );
 };
