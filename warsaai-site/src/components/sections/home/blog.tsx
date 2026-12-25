@@ -1,5 +1,4 @@
 import Container from "@/components/container";
-import { Badge } from "@/components/ui/badge";
 import BlogCard from "@/components/ui/blog-card";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
@@ -23,14 +22,6 @@ const Blog = () => {
           <StaggerContainer
             className="max-w-[567px]"
           >
-            <AnimateOnView
-              once
-              blur
-              className="flex items-center gap-2 md:mb-4 mb-1.5">
-              <Badge>
-                Blog
-              </Badge>
-            </AnimateOnView>
             <AnimateOnView
               once
               blur

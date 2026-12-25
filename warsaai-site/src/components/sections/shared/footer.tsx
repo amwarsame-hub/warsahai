@@ -24,49 +24,37 @@ const socialLinks = [
 type FooterLink = { title: string; href?: string; external?: boolean; badge?: string };
 type FooterGroup = { heading: string; links: FooterLink[]; more?: FooterLink };
 
+/** Four grouped columns, about 20 links (WIT-14 item 8, down from about 35). Legal links sit in the bottom bar. */
 const linkGroups: FooterGroup[] = [
   {
-    heading: "Product",
+    heading: "Solutions",
     links: [
-      { title: "Solutions", href: "/solutions" },
-      { title: "Email Triage Agent", href: "/solutions/email-triage" },
-      { title: "Client Onboarding Agent", href: "/solutions/client-onboarding" },
-      { title: "Knowledge Assistant", href: "/solutions/knowledge-assistant" },
-      { title: "Operations Monitoring", href: "/solutions/operations-monitoring" },
-      { title: "Compliance Workflow Agent", href: "/solutions/compliance-workflow" },
-      { title: "IT Automation Agent", href: "/solutions/it-automation" },
-      { title: "Finance Automation Agent", href: "/solutions/finance-automation" },
+      { title: "All solutions", href: "/solutions" },
       { title: "Services", href: "/features" },
       { title: "Our Framework", href: "/framework" },
       { title: "Pricing", href: "/pricing" },
-      { title: "Book an AI Audit", href: "/contact" },
+      { title: appConfig.cta.primary, href: "/contact" },
     ],
-    more: { title: "Explore more", href: "/#explore" },
   },
   {
-    heading: "Training",
+    heading: "Learn",
     links: [
-      { title: "Curriculum", href: "/academy#curriculum" },
-      { title: "Saturday Sessions", href: "/academy#sessions" },
+      { title: "Academy", href: "/academy" },
       { title: "In-House Training", href: "/training" },
-    ],
-  },
-  {
-    heading: "Automation",
-    links: [
-      { title: "Reusable Workflows", href: "/workflows" },
+      { title: "Workflow Library", href: "/workflows" },
       { title: "Prompt Library", href: "/prompts" },
-      { title: "Integrations", href: "/#integrations" },
-    ],
-  },
-  {
-    heading: "Resources",
-    links: [
       { title: "Blog", href: "/blog" },
       { title: "FAQ", href: "/faq" },
-      { title: "Academy", href: "/academy" },
-      // Placeholder until the community space launches.
-      { title: "Community", href: "/coming-soon", badge: "Coming soon" },
+    ],
+  },
+  {
+    heading: "Trust",
+    links: [
+      { title: "Governance & audit logging", href: "/governance" },
+      { title: "Security", href: "/security" },
+      { title: "Data Handling", href: "/data-handling" },
+      { title: "AI Ethics", href: "/ai-ethics" },
+      { title: "How we deliver", href: "/implementation" },
     ],
   },
   {
@@ -74,30 +62,9 @@ const linkGroups: FooterGroup[] = [
     links: [
       { title: "About us", href: "/company" },
       { title: "Meet the Founder", href: "/founder" },
-      { title: "Brand Guidelines", href: "/brand" },
-      { title: "Security", href: "/security" },
-      { title: "Privacy Policy", href: "/privacy-policy" },
-      { title: "Terms & Conditions", href: "/terms-&-condition" },
-    ],
-  },
-  {
-    heading: "Trust",
-    links: [
-      { title: "Governance", href: "/governance" },
-      { title: "AI Ethics", href: "/ai-ethics" },
-      { title: "Data Handling", href: "/data-handling" },
-      { title: "Discovery Process", href: "/discovery" },
-      { title: "Implementation Process", href: "/implementation" },
-      { title: "Support Process", href: "/support" },
-    ],
-  },
-  {
-    heading: "Contacts",
-    links: [
       { title: "Contact us", href: "/contact" },
       { title: appConfig.contact.email, href: `mailto:${appConfig.contact.email}`, external: true },
-      { title: appConfig.contact.phone, href: `tel:${appConfig.contact.phone.replace(/\s+/g, "")}`, external: true },
-      { title: "London, UK" },
+      { title: appConfig.contact.phone, href: `tel:${appConfig.contact.phone.replace(/s+/g, "")}`, external: true },
     ],
   },
 ];
@@ -123,30 +90,16 @@ const FooterItem = ({ link }: { link: FooterLink }) => {
 const Footer = () => {
 
   return (
-    <footer className="relative bg-black text-white pt-36 pb-8 overflow-hidden">
-      {/* Grid Pattern Background */}
-      <div className="absolute bottom-0 left-0 pointer-events-none w-[533px] h-[601px] z-10">
-        <img src="/images/common/footer-pattern.svg" alt="" />
-      </div>
-
-      <Container className="relative z-20">
+    <footer className="relative bg-black text-white pt-20 md:pt-24 pb-8">
+      <Container>
         <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-16 mb-12">
-          <div className="space-y-12 max-w-[310px] shrink-0">
+          <div className="space-y-8 max-w-[310px] shrink-0">
             <div>
               <Link to="/">
-                <img className="mb-6 h-16 w-auto" src="/images/common/logo.png" alt="WarsaAi" />
+                <img className="mb-6 h-16 w-auto" src={appConfig.logo} alt={appConfig.name} />
               </Link>
               <p className="text-muted">
-                Custom AI agents and integrations for entrepreneurs and connected departments.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <p className="text-white">
-                Headquarters:
-              </p>
-              <p className="text-muted">
-                London, <br />United Kingdom
+                {appConfig.hero.title} {appConfig.contact.location}.
               </p>
             </div>
 
@@ -160,8 +113,8 @@ const Footer = () => {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`WarsaAi on ${label}`}
-                      className="grid size-9 place-items-center rounded-lg bg-[#2a2a2a] text-white transition-colors hover:bg-[#3a3a3a]"
+                      aria-label={`${appConfig.name} on ${label}`}
+                      className="grid size-9 place-items-center rounded-lg border border-white/15 text-white transition-colors hover:bg-white/10"
                     >
                       <Icon className="size-4" />
                     </a>
@@ -170,7 +123,7 @@ const Footer = () => {
                       key={label}
                       title={`${label} link coming soon`}
                       aria-hidden="true"
-                      className="grid size-9 place-items-center rounded-lg bg-[#2a2a2a] text-white/40"
+                      className="grid size-9 place-items-center rounded-lg border border-white/10 text-white/40"
                     >
                       <Icon className="size-4" />
                     </span>
@@ -182,7 +135,7 @@ const Footer = () => {
 
           {/* Grouped link columns */}
           <AnimateOnView once delay={0.1} className="flex-1 lg:max-w-[860px]">
-            <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-10">
+            <nav aria-label="Footer" className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
               {linkGroups.map((group) => (
                 <div key={group.heading} className="min-w-0">
                   <h3 className="text-lg font-bold text-white mb-5">{group.heading}</h3>
@@ -211,13 +164,13 @@ const Footer = () => {
         <AnimateOnView
           once
           delay={0.2}
-          className="border-t border-[#2a2a2a] py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+          className="border-t border-white/10 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         >
           <div>
             <h3 className="text-lg font-semibold mb-1">
-              Stay Updated with WarsaAi
+              Stay updated with {appConfig.name}
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted">
               Get the latest insights on AI strategy and implementation.
             </p>
           </div>
@@ -236,39 +189,33 @@ const Footer = () => {
         <AnimateOnView
           once
           delay={0.3}
-          className="border-t border-[#2a2a2a] pt-8"
+          className="border-t border-white/10 pt-8"
         >
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {/* Copyright */}
-            <p className="text-sm text-muted-foreground text-center md:text-left">
-              © {new Date().getFullYear()} WarsaAi. All rights reserved.
+            <p className="text-sm text-muted text-center md:text-left">
+              © {new Date().getFullYear()} {appConfig.name}. All rights reserved.
             </p>
 
             {/* Legal Links */}
             <div className="flex flex-wrap justify-center gap-6">
               <Link
                 to="/privacy-policy"
-                className="text-sm text-muted-foreground hover:text-white transition-colors"
+                className="text-sm text-muted hover:text-white transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 to="/terms-&-condition"
-                className="text-sm text-muted-foreground hover:text-white transition-colors"
+                className="text-sm text-muted hover:text-white transition-colors"
               >
                 Terms &amp; Conditions
               </Link>
               <Link
                 to="/cookie-policy"
-                className="text-sm text-muted-foreground hover:text-white transition-colors"
+                className="text-sm text-muted hover:text-white transition-colors"
               >
                 Cookie Policy
-              </Link>
-              <Link
-                to="/security"
-                className="text-sm text-muted-foreground hover:text-white transition-colors"
-              >
-                Security &amp; Confidentiality
               </Link>
             </div>
           </div>

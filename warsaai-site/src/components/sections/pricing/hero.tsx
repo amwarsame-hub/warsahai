@@ -1,29 +1,18 @@
 import Container from "@/components/container";
-import { Badge } from "@/components/ui/badge";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
-import { StaggerContainer } from "@/components/ui/motion/stagger";
 
 const PricingHero = () => {
   return (
-    <section className="relative bg-black overflow-hidden banner-top-padding md:pb-[479px] pb-[400px]">
+    <section className="relative bg-black overflow-hidden banner-top-padding pb-8 md:pb-12">
       <Container className="relative z-10">
-        {/* Trust badges */}
-        <StaggerContainer className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 md:gap-4 xl:gap-6 mb-4">
-          <AnimateOnView once blur>
-            <Badge variant="color">Intelligent ecosystems for 24/7 operational continuity.</Badge>
-          </AnimateOnView>
-          <AnimateOnView once blur delay={0.1}>
-            <Badge variant="color">
-              <span>WarsaAi services, shaped around your scope.</span>
-            </Badge>
-          </AnimateOnView>
-        </StaggerContainer>
-
         {/* Main headline */}
-        <AnimateOnView once blur className="text-center max-w-4xl mx-auto mb-12" delay={0.2}>
+        <AnimateOnView once blur className="text-center max-w-4xl mx-auto" delay={0.1}>
           <h1 className="h1 text-white">
             Flexible services. Clear scope.
           </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
+            Every engagement is scoped and quoted after a free AI Audit, so you know the deliverables, timeline and cost before anything starts.
+          </p>
         </AnimateOnView>
       </Container>
     </section>

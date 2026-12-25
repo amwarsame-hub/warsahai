@@ -9,9 +9,8 @@ const Outcomes = () => {
       <Container className="space-y-8 md:space-y-12">
         <SectionHeading
           inverted
-          eyebrow="What changes"
-          title="Results your team will notice"
-          description="We measure success in business outcomes, not in how clever the AI is."
+          title="Outcomes you can measure"
+          description="Hours handed back each week, response times and a complete audit trail: the numbers we report on, not how clever the AI is."
         />
 
         <ul className="grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-5">

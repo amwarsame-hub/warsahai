@@ -1,5 +1,5 @@
 import { Slot } from "@radix-ui/react-slot";
-import { HTMLMotionProps, motion } from "framer-motion";
+import { HTMLMotionProps, motion, useReducedMotion } from "framer-motion";
 
 interface MotionAnimateProps extends HTMLMotionProps<"div"> {
   asChild?: boolean;
@@ -23,10 +23,12 @@ export const AnimateOnView = ({
   ...props
 }: MotionAnimateProps) => {
   const Component = asChild ? motion.create(Slot) : motion.div;
+  // Visitors who ask for reduced motion get the content straight away, never a hidden start state.
+  const reduce = useReducedMotion();
 
   return (
     <Component
-      initial={{
+      initial={reduce ? false : {
         opacity,
         y,
         filter: blur ? "blur(8px)" : "blur(0px)",

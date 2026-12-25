@@ -2,84 +2,94 @@ import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { appConfig, mailto } from "@/utils/app-config";
-import { ArrowRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowRight, CalendarDays } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
-const starters: { label: string; prefill: string }[] = [
-  { label: "Startup", prefill: "Startup idea: " },
-  { label: "Marketing", prefill: "Marketing plan: " },
-  { label: "Automation", prefill: "Automation workflow: " },
-  { label: "AI Agents", prefill: "AI Agent for: " },
-];
+/* Visible keyboard focus on the dark section (WCAG 2.1 AA). */
+const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+const fieldClass =
+  "h-12 w-full rounded-md border border-white/20 bg-white/5 px-4 text-white placeholder:text-muted focus:border-brand-sky focus:outline-none";
 
+/**
+ * Short two-field brief plus a calendar booking link (WIT-14 item 8), replacing
+ * the free-text "quick brief" box. Submits through the visitor's email client.
+ */
 const StartBuilding = () => {
-  const [idea, setIdea] = useState("");
-  const input = useRef<HTMLTextAreaElement>(null);
-
-  const prefill = (text: string) => {
-    setIdea(text);
-    input.current?.focus();
-  };
+  const [email, setEmail] = useState("");
+  const [process, setProcess] = useState("");
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     window.location.href = mailto(
       `${appConfig.name} — Quick brief`,
-      idea.trim() || "Hi Ahmed, here is a quick brief of what I'd like to build.",
+      `Process to automate: ${process.trim()}\nReply to: ${email.trim()}`,
     );
   };
 
   return (
-    <section className="bg-black md:py-20 xl:py-28 py-12" id="start-building">
+    <section className="bg-black md:py-20 xl:py-24 py-12 scroll-mt-24" id="start-building">
       <Container>
         <div className="mx-auto max-w-[760px] text-center">
-          <AnimateOnView once blur>
-            <h2 className="h3 text-white">What are you building?</h2>
+          <AnimateOnView once>
+            <h2 className="h2 text-white">Tell us the process you want to automate</h2>
           </AnimateOnView>
           <AnimateOnView once delay={0.1}>
-            <p className="text-lg text-muted mt-4">
-              Describe it in a sentence or two and it goes straight to Ahmed's inbox.
+            <p className="mt-4 text-lg text-muted">
+              Two fields and it goes straight to the founder's inbox. Prefer to talk? Book a call instead.
             </p>
           </AnimateOnView>
 
-          <AnimateOnView once y={40} delay={0.2}>
-            <form onSubmit={handleSubmit} className="glass-card mt-8 p-4 md:p-5 text-left">
-              <label htmlFor="start-building-idea" className="sr-only">
-                What are you building?
-              </label>
-              <textarea
-                id="start-building-idea"
-                ref={input}
-                rows={3}
-                value={idea}
-                onChange={(event) => setIdea(event.target.value)}
-                placeholder="A support agent that answers from our help centre and logs tickets in Jira…"
-                className="w-full resize-none bg-transparent text-white placeholder:text-muted-foreground focus:outline-none"
-              />
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-2">
-                  {starters.map((starter) => (
-                    <button
-                      key={starter.label}
-                      type="button"
-                      onClick={() => prefill(starter.prefill)}
-                      className="h-8 rounded-full border border-white/20 px-3 text-sm text-muted transition-colors hover:border-white/50 hover:text-white"
-                    >
-                      {starter.label}
-                    </button>
-                  ))}
-                </div>
-                <Button type="submit" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-black">
+          <AnimateOnView once y={20} delay={0.15}>
+            <form onSubmit={handleSubmit} className="mt-8 grid gap-3 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto]">
+              <div>
+                <label htmlFor="brief-email" className="mb-1 block text-sm font-medium text-white">
+                  Work email
+                </label>
+                <input
+                  id="brief-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="you@company.com"
+                  className={fieldClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="brief-process" className="mb-1 block text-sm font-medium text-white">
+                  Process to automate
+                </label>
+                <input
+                  id="brief-process"
+                  type="text"
+                  required
+                  maxLength={200}
+                  value={process}
+                  onChange={(event) => setProcess(event.target.value)}
+                  placeholder="e.g. Triage the support inbox into Jira"
+                  className={fieldClass}
+                />
+              </div>
+              <div className="flex items-end">
+                <Button type="submit" className={`h-12 w-full md:w-auto ${focusRing}`}>
                   {appConfig.cta.secondary}
-                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Button>
               </div>
             </form>
           </AnimateOnView>
 
-          <p className="text-sm text-muted-foreground mt-5">
-            Built by {appConfig.name} · 20 years in financial technology and operations
-          </p>
+          <AnimateOnView once delay={0.2} className="mt-6">
+            <Link
+              to={appConfig.cta.bookingHref}
+              className={`inline-flex items-center gap-2 rounded-md font-medium text-white underline underline-offset-4 hover:text-brand-sky ${focusRing}`}
+            >
+              <CalendarDays className="size-5" aria-hidden="true" />
+              {appConfig.cta.bookingLabel}
+            </Link>
+          </AnimateOnView>
         </div>
       </Container>
     </section>

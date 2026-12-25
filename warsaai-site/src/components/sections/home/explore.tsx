@@ -41,10 +41,9 @@ const Explore = () => {
     <section className="md:pt-20 xl:pt-32 pt-12 md:pb-20 xl:pb-32 pb-12" id="explore">
       <Container className="md:space-y-10 xl:space-y-2xl space-y-8">
         <SectionHeading
-          eyebrow="Learn and build"
           title={
             <>
-              Master Claude AI, <span className="text-muted-foreground">then put it to work</span>
+              Master Claude AI, then put it to work
             </>
           }
           description="Alongside done-for-you AI services, the Saturday community, prompt library and team training help you build the skills in-house."

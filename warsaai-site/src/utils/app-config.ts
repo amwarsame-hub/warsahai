@@ -18,6 +18,20 @@ export const appConfig = {
         briefHref: "/#start-building",
         /** Shown under the primary button in the hero and the closing banner. */
         auditNote: "Free 30-minute conversation by video, phone or in writing. No obligation. You receive a summary of your workflows, the tools to connect and an estimated return on investment.",
+        /** Where "Book a call" points. Swap for a calendar booking URL (Calendly, Cal.com, Microsoft Bookings) once one exists. */
+        bookingHref: "/contact",
+        bookingLabel: "Book a 30-minute call",
+    },
+    /** Homepage hero copy (WIT-13 item 5). */
+    hero: {
+        title: "Governed AI automation for regulated operations.",
+        subtitle: "Built by an engineer who ran trading infrastructure.",
+        description: "We automate repetitive work across operations, support, finance and compliance with AI workflows that plug into the tools you already use, ask a person before anything sensitive happens and log every step.",
+    },
+    /** Credibility band shown directly under the hero (WIT-13 item 2). */
+    credibility: {
+        statement: "Nearly 20 years in electronic trading and front-office technology.",
+        firms: ["Goldman Sachs", "BNP Paribas", "Rothesay"],
     },
     social: {
         instagram: "https://www.instagram.com/warsaa.ai/",

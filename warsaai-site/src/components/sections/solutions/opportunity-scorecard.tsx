@@ -25,10 +25,11 @@ const questions: { id: string; label: string; options: string[] }[] = [
   },
 ];
 
+/** Diagnostic findings, written as a consultant would summarise them after a first call (WIT-13 item 5). */
 const results = {
-  Low: "Some quick wins are likely, such as an inbox assistant or a knowledge assistant, but a full programme may not pay back yet.",
-  Medium: "Several of your processes are good candidates. One or two well-chosen agents should free up meaningful time within weeks.",
-  High: "You have a strong case for automation. Repetitive volume and recurring bottlenecks are exactly where agents pay back fastest.",
+  Low: "Finding: limited repetitive volume today. Recommendation: start with one contained assistant (inbox or knowledge) and review payback before a wider programme.",
+  Medium: "Finding: several processes fit automation. Recommendation: map the two highest-volume workflows in the audit and pilot one governed agent against a measured baseline.",
+  High: "Finding: high repetitive volume and recurring bottlenecks. Recommendation: a phased programme, starting with the workflow that stalls most often, with approvals and audit logging set before go-live.",
 } as const;
 
 const levelFor = (score: number): keyof typeof results => (score >= 8 ? "High" : score >= 4 ? "Medium" : "Low");
@@ -45,9 +46,8 @@ const OpportunityScorecard = () => {
     <section className="bg-brand-light md:py-20 xl:py-28 py-12 scroll-mt-24" id="scorecard">
       <Container className="space-y-8 md:space-y-12">
         <SectionHeading
-          eyebrow="AI Opportunity Scorecard"
-          title="How much could you automate?"
-          description="Four quick questions. Your answers stay in your browser: nothing is sent or stored."
+          title="Automation diagnostic"
+          description="The four questions we open every AI Audit with. Answer them to see our likely finding and recommended starting point; we test it against your real workflows on the call. Your answers stay in your browser: nothing is sent or stored."
         />
 
         <AnimateOnView once y={30}>
@@ -89,7 +89,7 @@ const OpportunityScorecard = () => {
             >
               {complete ? (
                 <div>
-                  <p className="text-sm uppercase tracking-wide text-muted">Estimated automation opportunity</p>
+                  <p className="text-sm uppercase tracking-wide text-muted">Diagnostic finding: automation potential</p>
                   <p
                     className={cn(
                       "mt-2 font-heading text-5xl font-semibold",
@@ -109,11 +109,11 @@ const OpportunityScorecard = () => {
                 </div>
               ) : (
                 <div>
-                  <p className="text-sm uppercase tracking-wide text-muted">Your result</p>
+                  <p className="text-sm uppercase tracking-wide text-muted">Diagnostic</p>
                   <p className="mt-2 font-heading text-3xl font-semibold">
                     {answered} of {questions.length} answered
                   </p>
-                  <p className="mt-4 text-muted">Answer all four questions to see your estimated opportunity.</p>
+                  <p className="mt-4 text-muted">Answer all four questions to see the finding and our recommended starting point.</p>
                 </div>
               )}
 

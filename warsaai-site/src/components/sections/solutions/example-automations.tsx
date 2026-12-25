@@ -11,16 +11,18 @@ import { Link } from "react-router-dom";
 interface ExampleAutomationsProps {
   /** Show a link to the full Solutions page (used on the homepage). */
   showMoreLink?: boolean;
+  /** "table" collapses the agents into a compact comparison table (homepage, WIT-13 item 4). */
+  variant?: "cards" | "table";
 }
 
-const ExampleAutomations = ({ showMoreLink = false }: ExampleAutomationsProps) => {
+const ExampleAutomations = ({ showMoreLink = false, variant = "cards" }: ExampleAutomationsProps) => {
   return (
     <section className="bg-brand-light md:py-20 xl:py-28 py-12 scroll-mt-24" id="examples">
       <Container className="space-y-8 md:space-y-12">
         <SectionHeading
           eyebrow="Example automations"
           title="What we actually build"
-          description="Five agents we deploy most often. Each one runs inside the tools your team already uses and writes every step to an audit log."
+          description={`${exampleAutomations.length} agents we deploy most often. Each one runs inside the tools your team already uses and writes every step to an audit log.`}
           action={
             showMoreLink ? (
               <Button asChild variant="outline">
@@ -33,6 +35,38 @@ const ExampleAutomations = ({ showMoreLink = false }: ExampleAutomationsProps) =
           }
         />
 
+        {variant === "table" ? (
+          <AnimateOnView once y={20}>
+            <div className="overflow-x-auto rounded-lg border border-border bg-card">
+              <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+                <caption className="sr-only">Comparison of the agents we build</caption>
+                <thead className="bg-secondary text-foreground">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">Agent</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Best for</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">What it does</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Connects to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {exampleAutomations.map(({ id, icon: Icon, title, audience, does, tools }) => (
+                    <tr key={id} id={id} className="scroll-mt-28 border-t border-border align-top">
+                      <th scope="row" className="px-4 py-3 font-semibold text-foreground">
+                        <Link to={`/solutions/${id}`} className="inline-flex items-center gap-2 hover:text-primary hover:underline">
+                          <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                          {title}
+                        </Link>
+                      </th>
+                      <td className="px-4 py-3 text-muted-foreground">{audience}</td>
+                      <td className="px-4 py-3 text-foreground">{does.join(" · ")}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{tools.join(", ")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </AnimateOnView>
+        ) : (
         <ul className="grid list-none gap-6 p-0">
           {exampleAutomations.map(({ id, icon: Icon, title, audience, does, flow, tools }, index) => (
             <li key={id} id={id} className="scroll-mt-28">
@@ -86,6 +120,7 @@ const ExampleAutomations = ({ showMoreLink = false }: ExampleAutomationsProps) =
             </li>
           ))}
         </ul>
+        )}
       </Container>
     </section>
   );

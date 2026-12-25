@@ -1,6 +1,7 @@
 import Layout from "@/components/layout";
 import Features from "@/components/sections/home/features";
 import Hero from "@/components/sections/home/hero";
+import CredibilityBand from "@/components/sections/home/credibility-band";
 import SEO from "@/components/seo";
 import { appConfig } from "@/utils/app-config";
 import { founderGeneralInsight } from "@/data/solutions";
@@ -10,6 +11,7 @@ import { lazy, Suspense, useRef } from "react";
 // Pillars, founder profile (still on /company), core features, mobile app, business tabs,
 // security, next steps and how-we-build were removed from home on 2026-12-09: they repeated
 // the outcome-led sections above. Their component files are kept for reuse.
+// WIT-13 (2026-12-25): the scorecard, reworked as an automation diagnostic, now lives on /solutions only.
 const Blog = lazy(() => import("@/components/sections/home/blog"));
 const Explore = lazy(() => import("@/components/sections/home/explore"));
 const Integrations = lazy(() => import("@/components/sections/home/integrations"));
@@ -19,12 +21,11 @@ const Outcomes = lazy(() => import("@/components/sections/solutions/outcomes"));
 const ExampleAutomations = lazy(() => import("@/components/sections/solutions/example-automations"));
 const WhyWarsaAi = lazy(() => import("@/components/sections/solutions/why-warsaai"));
 const Framework = lazy(() => import("@/components/sections/solutions/framework"));
-const OpportunityScorecard = lazy(() => import("@/components/sections/solutions/opportunity-scorecard"));
 const FounderInsight = lazy(() => import("@/components/sections/shared/founder-insight"));
 
 const Home = () => {
   const heroRef = useRef<HTMLElement>(null);
-  const metaTitle = `${appConfig.name} | AI Agents That Eliminate Manual Operations`;
+  const metaTitle = `${appConfig.name} | ${appConfig.hero.title.replace(/\.$/, "")}`;
   const metaDescription = `${appConfig.name} helps businesses automate repetitive work across operations, support, finance and compliance using governed AI workflows.`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -56,17 +57,17 @@ const Home = () => {
       />
       <Layout>
         <Hero heroRef={heroRef} />
+        <CredibilityBand />
         <Features heroRef={heroRef} />
         {/* Outcome-led story: problem → result → what we build → why us → method → integrations → self-assessment. */}
         <Suspense fallback={null}>
           <Problems />
           <FounderInsight quote={founderGeneralInsight} />
           <Outcomes />
-          <ExampleAutomations showMoreLink />
+          <ExampleAutomations showMoreLink variant="table" />
           <WhyWarsaAi />
           <Framework />
           <Integrations />
-          <OpportunityScorecard />
         </Suspense>
         <Suspense fallback={null}>
           <Explore />

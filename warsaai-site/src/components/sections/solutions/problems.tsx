@@ -10,7 +10,6 @@ const Problems = () => {
     <section className="md:py-20 xl:py-28 py-12 scroll-mt-24" id="problems">
       <Container className="space-y-8 md:space-y-12">
         <SectionHeading
-          eyebrow="Problems we solve"
           title="Where manual work is slowing you down"
           description="Most teams don't need more AI. They need these jobs to stop eating their week."
         />

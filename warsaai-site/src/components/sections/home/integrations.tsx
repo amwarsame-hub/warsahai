@@ -3,7 +3,7 @@ import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { integrationApps, NamedIcon } from "@/data/integrations";
 import { getPlatform } from "@/data/platforms";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { motion, MotionValue, useScroll, useTransform } from "framer-motion";
+import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useMemo, useRef } from "react";
 
 interface LogoItem {
@@ -23,10 +23,11 @@ const mobilePositions = [
   [50, 68], [27, 78], [73, 78], [27, 88], [73, 88],
 ];
 
-const Logo = ({ logo, scrollYProgress }: { logo: LogoItem; scrollYProgress: MotionValue<number> }) => {
+const Logo = ({ logo, scrollYProgress, still }: { logo: LogoItem; scrollYProgress: MotionValue<number>; still: boolean }) => {
   const range = [logo.scrollThreshold - 0.15, logo.scrollThreshold];
-  const opacity = useTransform(scrollYProgress, range, [0, 1], { clamp: true });
-  const scale = useTransform(scrollYProgress, range, [0.8, 1], { clamp: true });
+  // With reduced motion every tile is shown at once instead of revealing on scroll.
+  const opacity = useTransform(scrollYProgress, range, still ? [1, 1] : [0, 1], { clamp: true });
+  const scale = useTransform(scrollYProgress, range, still ? [1, 1] : [0.8, 1], { clamp: true });
   const Icon = logo.app.icon;
   const brand = getPlatform(logo.app.name).logo;
 
@@ -47,10 +48,14 @@ const Logo = ({ logo, scrollYProgress }: { logo: LogoItem; scrollYProgress: Moti
 const Integrations = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const isMobile = useIsMobile();
+  const still = Boolean(useReducedMotion());
 
+  // WIT-14 open check: progress now runs exactly while the panel is pinned ("end end"),
+  // so every tile has appeared before the section scrolls away. It used to run to
+  // "end start", which left the last tiles revealing after the sticky panel released.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
   });
 
   const logos = useMemo<LogoItem[]>(() => {
@@ -66,20 +71,20 @@ const Integrations = () => {
   }, [isMobile]);
 
   return (
-    <section ref={sectionRef} className="relative bg-card overflow-x-clip" id="integrations" style={{ height: "300vh" }}>
+    <section ref={sectionRef} className="relative bg-card overflow-x-clip" id="integrations" style={{ height: still ? "100vh" : "200vh" }}>
       {/* Sticky centered text container */}
       <div className="sticky top-0 h-screen flex items-center justify-center">
         <Container className="relative z-10">
           <AnimateOnView>
             <h2 className="h2 text-center max-w-[644px] mx-auto mb-4">
-              Connect <span className="text-muted-foreground">any app you already use</span>
+              Connect any app you already use
             </h2>
           </AnimateOnView>
         </Container>
 
         <div className="absolute inset-0 w-full h-full pointer-events-none">
           {logos.map((logo) => (
-            <Logo key={logo.app.name} logo={logo} scrollYProgress={scrollYProgress} />
+            <Logo key={logo.app.name} logo={logo} scrollYProgress={scrollYProgress} still={still} />
           ))}
         </div>
       </div>

@@ -13,18 +13,21 @@ export default {
   	extend: {
   		fontFamily: {
   			sans: [
+  				'Inter',
   				'DM Sans',
   				'system-ui',
   				'sans-serif'
   			],
   			heading: [
-  				'Space Grotesk',
+  				'Inter',
   				'DM Sans',
   				'system-ui',
   				'sans-serif'
   			]
   		},
   		colors: {
+  			/* Pure black is retired: every `black` utility resolves to the brand navy token (WIT-13). */
+  			black: 'rgb(var(--brand-navy) / <alpha-value>)',
   			border: 'rgb(var(--border))',
   			input: 'rgb(var(--input))',
   			ring: 'rgb(var(--ring))',
@@ -60,6 +63,7 @@ export default {
   			},
   			brand: {
   				ink: 'rgb(var(--brand-ink))',
+  				navy: 'rgb(var(--brand-navy) / <alpha-value>)',
   				slate: 'rgb(var(--brand-slate))',
   				cobalt: 'rgb(var(--brand-cobalt))',
   				'cobalt-glow': 'rgb(var(--brand-cobalt-glow))',
@@ -72,11 +76,23 @@ export default {
   			}
   		},
   		borderRadius: {
+  			/* Flat cards: radii capped at 4–8px, including the larger utilities (WIT-14). */
   			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 4px)',
-  			sm: 'calc(var(--radius) - 8px)',
-  			xs: 'calc(var(--radius) - 12px)',
-  			'4xl': '2rem'
+  			md: 'calc(var(--radius) - 2px)',
+  			sm: 'calc(var(--radius) - 4px)',
+  			xs: 'calc(var(--radius) - 6px)',
+  			xl: 'var(--radius)',
+  			'2xl': 'var(--radius)',
+  			'3xl': 'var(--radius)',
+  			'4xl': 'var(--radius)'
+  		},
+  		boxShadow: {
+  			sm: 'var(--shadow-card)',
+  			DEFAULT: 'var(--shadow-card)',
+  			md: 'var(--shadow-card)',
+  			lg: 'var(--shadow-elevated)',
+  			xl: 'var(--shadow-elevated)',
+  			'2xl': 'var(--shadow-elevated)'
   		},
   		spacing: {
   			base: 'var(--spacing-base)',

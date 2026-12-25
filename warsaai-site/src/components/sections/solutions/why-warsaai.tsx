@@ -1,8 +1,6 @@
 import Container from "@/components/container";
-import { Badge } from "@/components/ui/badge";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { whyWarsaAi } from "@/data/solutions";
-import { appConfig } from "@/utils/app-config";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -12,7 +10,6 @@ const WhyWarsaAi = () => {
       <Container>
         <div className="grid gap-8 rounded-3xl bg-black p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 xl:p-14">
           <AnimateOnView once blur>
-            <Badge variant="color" className="mb-4">Why {appConfig.name}</Badge>
             <h2 className="h2 text-white">{whyWarsaAi.title}</h2>
             <p className="mt-4 text-lg text-muted">{whyWarsaAi.intro}</p>
             <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">

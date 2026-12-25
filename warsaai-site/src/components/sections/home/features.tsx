@@ -57,7 +57,9 @@ const items: (FeatureItem | LottieItem)[] = [
 const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const lottieContainerRef = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  // `anchored` is false when the hero has no [data-logo-anchor] (removed with the mock UI
+  // cards in WIT-13): the logo then stays in its card instead of flying over the hero.
+  const [offset, setOffset] = useState({ x: 0, y: 0, anchored: false });
 
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -104,7 +106,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
       const offsetX = heroCenterX - containerCenterX;
       const offsetY = heroCenterY - containerCenterY;
 
-      setOffset({ x: offsetX, y: offsetY });
+      setOffset({ x: offsetX, y: offsetY, anchored: Boolean(anchor) });
     };
 
     const timeoutId = setTimeout(() => {
@@ -132,7 +134,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
         {/* Section header */}
         <AnimateOnView>
           <h2 className="h4 text-center max-w-[389px] mx-auto mb-4">
-            Intelligent ecosystems <span className="text-muted-foreground">for 24/7 operational continuity</span>
+            What we do, from audit to scale
           </h2>
         </AnimateOnView>
 
@@ -148,7 +150,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                   <Card className="h-full flex flex-col justify-between gap-4 rounded-lg">
                     <CardContent className="h-full flex items-center justify-center p-0 sm:p-6">
                       <div ref={lottieContainerRef} className="w-32 h-32 sm:w-40 sm:h-40 md:w-full md:h-full relative">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={isDesktop ? { x, y, scale } : {}}>
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={isDesktop && offset.anchored ? { x, y, scale } : {}}>
                           <img
                             src={appConfig.logo}
                             alt={`${appConfig.name} logo`}

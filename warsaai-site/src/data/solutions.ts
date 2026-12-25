@@ -78,11 +78,11 @@ export interface Outcome {
 }
 
 export const outcomes: Outcome[] = [
-  { icon: Timer, title: "Less manual work", text: "Hours of routine admin handed to agents each week." },
-  { icon: Clock, title: "Faster responses", text: "Customers hear back in minutes, not days." },
-  { icon: ShieldCheck, title: "Fewer errors", text: "The same steps run the same way every time." },
-  { icon: FileSearch, title: "Audit visibility", text: "A timestamped record of every decision and action." },
-  { icon: Activity, title: "Runs 24/7", text: "Workflows keep moving outside office hours." },
+  { icon: Timer, title: "Hours saved per week", text: "Routine admin handed to agents, counted per workflow from the run logs." },
+  { icon: Clock, title: "Replies in minutes", text: "First response measured in minutes, not days, outside office hours included." },
+  { icon: FileSearch, title: "Audit-ready from day one", text: "Every decision and action timestamped and logged from the first live run." },
+  { icon: ShieldCheck, title: "Same steps, every time", text: "Fewer re-keying errors and missed hand-offs, because the process runs the same way." },
+  { icon: Activity, title: "Runs 24/7", text: "Workflows keep moving outside office hours, with alerts when something needs a person." },
 ];
 
 export interface ExampleAutomation {

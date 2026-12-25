@@ -4,14 +4,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { ArrowRight, SquareCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { appConfig } from "@/utils/app-config";
 
 const plans = [
   {
     name: "Starter",
-    price: {
-      monthly: "Enquire",
-      annually: "Enquire",
-    },
+    /** What the engagement delivers, shown in place of a price (WIT-14 item 7). */
+    scope: "Audit and automation roadmap",
+    engagement: "Fixed scope, quoted after the audit call",
     description: "A focused starting point for workflow mapping, ROI analysis and an automation roadmap.",
     features: [
       "Workflow mapping and automation roadmap",
@@ -25,10 +25,9 @@ const plans = [
   },
   {
     name: "Growth",
-    price: {
-      monthly: "Enquire",
-      annually: "Enquire",
-    },
+    /** What the engagement delivers, shown in place of a price (WIT-14 item 7). */
+    scope: "One governed agent, built and live",
+    engagement: "Typically 4–8 weeks",
     description: "For teams ready to implement AI agents, API integrations and cross-app logic.",
     features: [
       "Everything in Starter",
@@ -43,10 +42,9 @@ const plans = [
   },
   {
     name: "Premium",
-    price: {
-      monthly: "Enquire",
-      annually: "Enquire",
-    },
+    /** What the engagement delivers, shown in place of a price (WIT-14 item 7). */
+    scope: "A programme across teams",
+    engagement: "Phased, each phase scoped and quoted",
     description: "For organisations scaling and refining custom AI systems across their operations.",
     features: [
       "Everything in Growth",
@@ -67,7 +65,7 @@ const PricingPlans = () => {
 
 
   return (
-    <section className="relative mt-[-383px] z-20 md:pb-20 xl:pb-32 pb-12">
+    <section className="relative bg-black pt-4 md:pb-20 xl:pb-28 pb-12">
       <Container>
         {/* Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -78,20 +76,20 @@ const PricingPlans = () => {
               y={40}
               delay={index * 0.1}
             >
-              <Card className={`h-full flex flex-col transition-all bg-white p-0 ${plan.highlighted ? "border-primary border-2 shadow-lg" : "md:border-0 border border-border"}`}>
+              <Card className={`h-full flex flex-col bg-card p-0 border ${plan.highlighted ? "border-primary border-2" : "border-border"}`}>
                 <CardHeader className="space-y-4 px-6 pt-6 pb-[30px]">
                   <CardTitle className="h4">{plan.name}</CardTitle>
                   <div className="space-y-3">
-                    <div className="flex items-baseline gap-1">
-                      <span className="h4 text-foreground">Enquire</span>
-                      <span className="text-sm text-foreground">Tell us your scope</span>
+                    <div>
+                      <p className="h6 text-foreground">{plan.scope}</p>
+                      <p className="mt-1 text-sm font-medium text-primary">{plan.engagement}</p>
                     </div>
                     <CardDescription className="">
                       {plan.description}
                     </CardDescription>
                   </div>
                 </CardHeader>
-                <CardContent className="bg-card p-6 flex-1 flex flex-col justify-between md:rounded-sm rounded">
+                <CardContent className="border-t border-border p-6 flex-1 flex flex-col justify-between">
                   <div className="mb-6">
                     <h3 className="text-lg font-medium mb-4">Features</h3>
                     <ul className="space-y-[14px] flex-1">
@@ -109,7 +107,7 @@ const PricingPlans = () => {
                     asChild
                   >
                     <Link to={plan.buttonLink}>
-                      Book an AI Audit <ArrowRight className="w-4 h-4" />
+                      {appConfig.cta.primary} <ArrowRight className="w-4 h-4" />
                     </Link>
                   </Button>
                 </CardContent>
